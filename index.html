@@ -169,6 +169,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .tools button{width:48px;height:48px;border-radius:50%;background:rgba(42,16,24,.75);border:2px solid rgba(255,138,61,.45);display:grid;place-items:center}
 .tools svg{width:28px;height:28px}
 .menu .tools~h1{margin-top:44px}
+.tools .langbtn{width:auto;padding:0 12px 0 8px;border-radius:24px;display:flex;align-items:center;gap:5px;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:16px;color:var(--gold)}
+.tools .langbtn svg{width:24px;height:24px}
+.langpick{position:absolute;top:110px;right:16px;z-index:5;display:flex;flex-direction:column;gap:6px;background:rgba(42,16,24,.96);border:2px solid var(--ember);border-radius:18px;padding:8px}
+.langpick button{background:rgba(255,255,255,.07);padding:8px 18px;border-radius:12px;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:17px;color:var(--cream);text-align:left}
+.langpick button.on{background:var(--ember);color:var(--deep)}
 .btn.play{font-size:26px;padding:12px 14px 10px}
 .btn.play small{font-size:13px;opacity:.85}
 .dailybar{display:flex;align-items:center;gap:10px;text-align:left;background:linear-gradient(90deg,#5a2f1c,#3a1d2e);border-radius:16px;padding:8px 12px;box-shadow:0 0 0 2px var(--gold),0 0 14px #ffd56b55}
@@ -470,6 +475,13 @@ const TRL = [
   ['Alle Flammen brennen wieder!', 'All flames are burning again!', 'Все огоньки снова горят!'], ['+3 Jetpacks', '+3 jetpacks', '+3 джетпака'], ['+3 Magnete', '+3 magnets', '+3 магнита'],
   ['Outfit freigeschaltet!', 'Outfit unlocked!', 'Наряд открыт!'],
   ['Kommt mit der Telegram-Anbindung: Freunde schicken dir Flammen.', 'Coming soon: friends send you flames.', 'Скоро: друзья будут присылать огоньки.'],
+  // Teilen und Freunde
+  ['In Story teilen', 'Share to story', 'Поделиться в истории'], ['Mit Freunden teilen', 'Share with friends', 'Поделиться с друзьями'],
+  ['+20 Glut einmal am Tag', '+20 Embers once a day', '+20 жара раз в день'],
+  ['Ich habe „{0}“ in Funkenturm geschafft! Schaffst du das auch?', 'I beat “{0}” in Funkenturm! Can you do it too?', 'Уровень «{0}» в Funkenturm пройден! А ты сможешь?'],
+  ['Ich bin in Funkenturm {0} m hoch geklettert! Schaffst du mehr?', 'I climbed {0} m in Funkenturm! Can you beat that?', 'Мой рекорд в Funkenturm — {0} м! Побьёшь?'],
+  ['Danke fürs Teilen: +20 Glut', 'Thanks for sharing: +20 Embers', 'Спасибо за репост: +20 жара'],
+  ['Deine Freunde spielen mit: +{0} Glut', 'Your friends joined: +{0} Embers', 'Твои друзья в игре: +{0} жара'],
   ['Hilf Funki, die Nacht zu retten! Spiel mit mir Funkenturm.', 'Help Funki save the night! Play Funkenturm with me.', 'Помоги Функи спасти ночь! Играй со мной в Funkenturm.'],
   // Ziele und Absturz
   ['Besiege {0}', 'Defeat {0}', 'Победи: {0}'], ['Rekord: {0} m', 'Record: {0} m', 'Рекорд: {0} м'], ['So hoch du kommst', 'As high as you can', 'Как можно выше'],
@@ -600,7 +612,7 @@ function save() { S.ts = Date.now(); const j = JSON.stringify(S); try { localSto
 var TG = null; // Telegram-Anbindung, wird weiter unten gesetzt
 let S = load();
 const LOAD_TS = S.ts || 0; // Stand dieses Geräts beim Start, zum Vergleich mit der Telegram-Cloud
-applyLang(S.lang || detectLang());
+applyLang(S.lang || 'en'); // Englisch ist Standard, umstellen oben im Menü
 
 function tickLives() {
   if (S.lives >= MAX_LIVES) { S.regenAt = 0; return; }
@@ -609,7 +621,7 @@ function tickLives() {
   while (S.lives < MAX_LIVES && now >= S.regenAt) { S.lives++; S.regenAt += REGEN_MS; }
   if (S.lives >= MAX_LIVES) S.regenAt = 0;
 }
-function loseLife() { S.lives = Math.max(0, S.lives - 1); tickLives(); save(); }
+function loseLife() { S.lives = Math.max(0, S.lives - 1); tickLives(); save(); syncRemind(); askWrite(); }
 function buy(cost) {
   if (S.stars < cost) { fx('deny'); hap('error'); toast(loc('Zu wenig Glut: {0} nötig.', cost) + ' ' + (DEV ? 'Test-Glut gibt es im Shop.' : loc('Glut gibt es für Level, Sterne und Aufgaben.'))); return false; }
   S.stars -= cost; save(); return true;
@@ -704,7 +716,7 @@ function build(L) {
 }
 
 // ---------- Zustand ----------
-let menuChap = null, screen = 'menu', cur = 0, G = null, pre = { i: 0, jet: false, mag: false }, failInfo = null, winInfo = null, resetArmed = false;
+let menuChap = null, screen = 'menu', cur = 0, G = null, pre = { i: 0, jet: false, mag: false }, failInfo = null, winInfo = null, resetArmed = false, langOpen = false;
 
 function startLevel(i) {
   tickLives();
@@ -1406,6 +1418,51 @@ function buyStars(k) {
     .catch(fail);
 }
 
+// ---------- Teilen, Erinnerung, Werber ----------
+const STORY_IMG = 'https://chrislon745.github.io/funkenturm/story.png'; // 1080x1920, liegt neben index.html
+const storyOk = () => { try { const w = Telegram.WebApp; return TG.on && !!w.shareToStory && w.isVersionAtLeast('7.8'); } catch (e) { return false; } };
+function shareBtn() {
+  const bonus = S.shareDay !== berlinDay();
+  return `<button class="btn alt" data-act="story">${loc(storyOk() ? 'In Story teilen' : 'Mit Freunden teilen')}${bonus ? `<small>${loc('+20 Glut einmal am Tag')}</small>` : ''}</button>`;
+}
+function shareStory() {
+  const link = TG.inviteLink();
+  const txt = screen === 'win' ? loc('Ich habe „{0}“ in Funkenturm geschafft! Schaffst du das auch?', curL().name)
+    : failInfo && failInfo.endless && screen === 'fail' ? loc('Ich bin in Funkenturm {0} m hoch geklettert! Schaffst du mehr?', failInfo.endless.m)
+    : S.best ? loc('Ich bin in Funkenturm {0} m hoch geklettert! Schaffst du mehr?', S.best) : loc('Hilf Funki, die Nacht zu retten! Spiel mit mir Funkenturm.');
+  if (storyOk()) {
+    const w = Telegram.WebApp, p = { text: (txt + ' ' + link).slice(0, 200) };
+    if (w.initDataUnsafe && w.initDataUnsafe.user && w.initDataUnsafe.user.is_premium) p.widget_link = { url: link, name: 'Funkenturm' };
+    try { w.shareToStory(STORY_IMG, p); } catch (e) { TG.share(link, txt); }
+  } else TG.share(link, txt);
+  if (S.shareDay !== berlinDay()) { S.shareDay = berlinDay(); S.stars += 20; save(); setTimeout(() => { toast(loc('Danke fürs Teilen: +20 Glut')); fx('buy'); renderUI(); }, 600); }
+}
+// Bezahl-Server auch für Erinnerung und Werber; ohne Telegram passiert nichts
+function apiPost(path, body) {
+  if (!TG.on || !PAY_URL) return Promise.reject(0);
+  return fetch(PAY_URL + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({ initData: Telegram.WebApp.initData, lang: LANG }, body)) })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status));
+}
+// Bot schreibt "Flammen wieder voll", wenn alle nachgewachsen sind (at = 0 löscht die Erinnerung)
+let remindAt = -1;
+function syncRemind() {
+  const at = S.lives < MAX_LIVES && S.regenAt ? S.regenAt + (MAX_LIVES - S.lives - 1) * REGEN_MS : 0;
+  if (at === remindAt) return; remindAt = at; apiPost('/remind', { at }).catch(() => {});
+}
+// Einmal fragen, ob der Bot schreiben darf (nötig, wenn man das Spiel nur über den Link geöffnet hat)
+function askWrite() {
+  try { const w = Telegram.WebApp; if (!TG.on || S.wa || !w.requestWriteAccess || !w.isVersionAtLeast('6.9')) return; S.wa = 1; save(); w.requestWriteAccess(() => {}); } catch (e) {}
+}
+// Werber-Belohnung: wer über einen Link kam, meldet sich einmal; Glut für eingeladene Freunde holt man beim Start ab
+let claimT = 0;
+function claimCredits() {
+  if (Date.now() - claimT < 60000) return; claimT = Date.now();
+  apiPost('/claim', {}).then(d => { if (d && d.glut > 0) { S.stars += d.glut; save(); fx('daily'); toast(loc('Deine Freunde spielen mit: +{0} Glut', d.glut)); if (screen !== 'play') renderUI(); } }).catch(() => {});
+}
+if (S.ref && !S.refSent) apiPost('/ref', { ref: S.ref }).then(() => { S.refSent = 1; save(); }).catch(() => {});
+setTimeout(() => { claimCredits(); syncRemind(); }, 1500);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) claimCredits(); });
+
 
 // ---------- Oberfläche ----------
 // Symbole im Funkenflug-Stil (Verläufe stehen im versteckten <svg> am Anfang von <body>)
@@ -1432,6 +1489,7 @@ const MICON = {
   friends: '<svg viewBox="0 0 32 32"><circle cx="11" cy="11" r="5" fill="url(#ffOrb)" stroke="#2a1018" stroke-width="2"/><circle cx="22" cy="12" r="4.5" fill="#ffd56b" stroke="#2a1018" stroke-width="2"/><path d="M2 27c1-6 5-9 9-9s8 3 9 9zM16 27c1-5 3-8 7-8s6 3 7 8z" fill="url(#ffEmber)" stroke="#2a1018" stroke-width="2"/></svg>',
   friend: '<svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="6" fill="url(#ffOrb)" stroke="#2a1018" stroke-width="2"/><path d="M5 29c1-7 6-10 11-10s10 3 11 10z" fill="url(#ffEmber)" stroke="#2a1018" stroke-width="2"/></svg>',
   boss: '<svg viewBox="0 0 32 32"><path d="M5 20C3 9 10 3 16 3s13 6 11 17c-1 4-3 3-4 6-2-2-3 1-5-1-2 2-3-1-5 1-1-3-3-2-4-6z" fill="#2a1a40" stroke="#120818" stroke-width="2"/><ellipse cx="11.5" cy="14" rx="3" ry="2.2" fill="#ff4d6d"/><ellipse cx="20.5" cy="14" rx="3" ry="2.2" fill="#ff4d6d"/></svg>',
+  globe: '<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="url(#ffOrb)" stroke="#2a1018" stroke-width="2.5"/><path d="M4 16h24M16 4c-5 6-5 18 0 24M16 4c5 6 5 18 0 24" fill="none" stroke="#2a1018" stroke-width="2"/></svg>',
   chest: '<svg viewBox="0 0 32 32"><rect x="4" y="13" width="24" height="15" rx="3" fill="url(#ffEmber)" stroke="#2a1018" stroke-width="2.5"/><path d="M4 15c0-6 5-10 12-10s12 4 12 10z" fill="#ffd56b" stroke="#2a1018" stroke-width="2.5"/><rect x="13" y="13" width="6" height="7" rx="1.5" fill="#fff3b0" stroke="#2a1018" stroke-width="2"/></svg>',
 };
 function hudTop() {
@@ -1451,7 +1509,8 @@ function renderUI() {
       const [cname, a, b] = CHAPTERS[menuChap];
       let got = 0; for (let i = a; i < b; i++) got += S.lv[i] || 0;
       h = `<div class="panel menu">${hudTop()}
-      <div class="tools"><button data-act="shop" aria-label="${loc('Shop')}">${MICON.shop}</button><button data-act="sound" aria-label="${loc('Ton & Sprache')}">${MICON.sound}</button><button data-act="gallery" aria-label="${loc('Grafik')}">${MICON.brush}</button></div>
+      <div class="tools"><button class="langbtn" data-act="langmenu" aria-label="${loc('Sprache')}">${MICON.globe}${LANG.toUpperCase()}</button><button data-act="shop" aria-label="${loc('Shop')}">${MICON.shop}</button><button data-act="sound" aria-label="${loc('Ton & Sprache')}">${MICON.sound}</button><button data-act="gallery" aria-label="${loc('Grafik')}">${MICON.brush}</button></div>
+      ${langOpen ? `<div class="langpick">${Object.entries(LANG_NAMES).map(([k, n]) => `<button class="${LANG === k ? 'on' : ''}" data-act="lang" data-k="${k}">${n}</button>`).join('')}</div>` : ''}
       <h1>Funkenturm</h1>
       <button class="btn play" data-act="pre" data-i="${next}">${loc('Spielen')}<small>${loc('Level {0} · {1}', next + 1, LEVELS[next].name)}</small></button>
       ${ds.can ? `<button class="dailybar" data-act="daily">${MICON.chest}<span><b>${loc('Tagesbelohnung')}</b><small>${loc('Tag {0} von 7 wartet', ds.next)}</small></span><i>›</i></button>` : ''}
@@ -1496,6 +1555,7 @@ function renderUI() {
       ${e ? `<div class="reward ${e.rec ? 'rec' : ''}">${e.m} m</div>${e.pay ? `<p>${loc('+{0} {1} für die Höhe', e.pay, orbS())}</p>` : ''}` : ''}
       <div class="lifeloss">−1 ${ICON.flameOut}</div><p>${loc('Noch {0} von {1} Flammen', S.lives, MAX_LIVES)}</p>
       ${failInfo.canCont ? `<button class="btn gold" data-act="cont">${failInfo.timeout ? loc('+15 s und weiter') : loc('Weitermachen')} · ${PRICES.cont} ${orbS()}<small>${loc('Flamme zurück')}</small></button>` : ''}
+      ${e ? shareBtn() : ''}
       <div class="row"><button class="btn" data-act="retry">${loc('Nochmal')}</button><button class="btn alt" data-act="menu">${loc('Menü')}</button></div>
       <p class="note">${loc('Du hast {0} {1}', S.stars, orbS())}${DEV ? ' <button class="btn alt small" data-act="teststars">+500 Test-Glut</button>' : ''}</p></div>`;
       break;
@@ -1507,6 +1567,7 @@ function renderUI() {
       <div class="wcrit"><span>${loc('Geschafft')}</span><span>${loc('In {0} s', curL().par)}</span><span>${loc('Ohne Booster')}</span></div>
       <div class="reward">+<span id="rwd">${winInfo.shown}</span> ${ICON.orb}</div>${winInfo.first ? `<p class="note">${loc('Bonus für den ersten Abschluss')}</p>` : winInfo.newStars ? `<p class="note">${loc('Bonus für neue Sterne')}</p>` : ''}
       ${last ? `${winInfo.first ? `<p class="note" style="color:var(--gold);font-weight:800">${loc('Neuer Grafikstil frei: Kristall-3D. Du findest ihn oben rechts beim Pinsel.')}</p>` : ''}<p class="note">${loc('Du hast die Nacht gerettet. Im Endlos-Modus geht es weiter, so hoch du kommst.')}</p>` : `<button class="btn" data-act="next">${loc('Nächstes Level')}</button>`}
+      ${shareBtn()}
       <button class="btn alt" data-act="menu">${loc('Menü')}</button></div>`;
       break;
     }
@@ -1538,6 +1599,7 @@ function renderUI() {
       h = `<div class="panel">${hudTop()}<h2>${loc('Freunde')}</h2>
       <p class="note" style="text-align:left">${DEV ? 'Beispiel-Freunde zum Ausprobieren. Echte Freunde, Bestenliste und Geschenke kommen mit dem Bot-Server.' : loc('Lade Freunde ein. Die gemeinsame Bestenliste und Flammen-Geschenke kommen bald.')}</p>
       <button class="btn gold" data-act="invite">${loc('Freund einladen')}<small>${loc('+100 Glut für jeden Freund, der mitspielt')}</small></button>
+      ${shareBtn()}
       <div class="section">${loc('Bestenliste Endlos')}</div>
       <div class="board">${board.map((r, k) => `<div class="${r.me ? 'me' : ''}"><span class="rk">${k + 1}</span><b>${r.n}</b><span>${r.m} m</span></div>`).join('')}</div>
       ${FRIENDS.length ? `<div class="section">Geschenke</div>
@@ -1606,11 +1668,14 @@ const DEV_ACTS = ['ff', 'unlock', 'newday', 'reset', 'skipboss', 'teststars', 'j
 function act(a, d) {
   if (!DEV && DEV_ACTS.includes(a)) return; // Testbefehle gibt es online nicht
   if (a !== 'reset') resetArmed = false;
+  if (a !== 'langmenu' && a !== 'lang') langOpen = false;
   if (ACT_SND[a]) { fx(ACT_SND[a]); hap('light'); }
   switch (a) {
     case 'sound': show('sound'); break;
-    case 'lang': S.lang = d.k; save(); applyLang(d.k); fx('toggle', true); renderUI(); break;
+    case 'lang': S.lang = d.k; langOpen = false; save(); applyLang(d.k); fx('toggle', true); renderUI(); break;
+    case 'langmenu': langOpen = !langOpen; fx('toggle', langOpen); renderUI(); break;
     case 'buystars': fx('tap'); buyStars(d.k); break;
+    case 'story': fx('tap'); shareStory(); break;
     case 'chap': menuChap = Math.max(0, Math.min(CHAPTERS.length - 1, menuChap + +d.k)); fx('toggle', true); renderUI(); break;
     case 'daily': show('daily'); break;
     case 'claimdaily': claimDaily(); show('menu'); break;
@@ -1651,7 +1716,7 @@ function act(a, d) {
     case 'next': pre = { i: cur + 1, jet: false, mag: false }; G = null; show('pre'); break;
     case 'refill':
       if (S.lives >= MAX_LIVES) { toast(loc('Alle Flammen brennen schon.')); break; }
-      if (buy(PRICES.refill)) { S.lives = MAX_LIVES; S.regenAt = 0; save(); toast(loc('Alle Flammen brennen wieder!')); fx('refill'); hap('success'); show(screen === 'nolives' ? 'menu' : screen); }
+      if (buy(PRICES.refill)) { S.lives = MAX_LIVES; S.regenAt = 0; save(); syncRemind(); toast(loc('Alle Flammen brennen wieder!')); fx('refill'); hap('success'); show(screen === 'nolives' ? 'menu' : screen); }
       break;
     case 'buyjet': if (buy(PRICES.jet3)) { S.jet += 3; save(); fx('buy'); hap('medium'); toast(loc('+3 Jetpacks')); } renderUI(); break;
     case 'buymag': if (buy(PRICES.mag3)) { S.mag += 3; save(); fx('buy'); hap('medium'); toast(loc('+3 Magnete')); } renderUI(); break;
