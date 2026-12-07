@@ -219,7 +219,7 @@ const DEV = location.protocol !== 'https:';
 const W = 450, H = 800;
 const GRAV = 1800, JUMP = 830, BOOST = 1500, MOVE = 380;
 const MAX_LIVES = 5, REGEN_MS = 30 * 60 * 1000;
-const PRICES = { refill: 100, cont: 50, jet3: 150, mag3: 100, outfit: 80, pass: 300 };
+const PRICES = { refill: 100, cont: 50, jet3: 150, mag3: 100, outfit: 80 };
 const COLORS = { r: '#ff4d6d', b: '#4dabff', y: '#ffd23f' };
 const OUTFITS = { glut: ['Glut', '#ff8a3d'], minze: ['Minze', '#3dffb0'], neon: ['Neon', '#ff5fd2'], gold: ['Gold', '#ffd700'] };
 // Plattformen: n Stein, c morsch (bricht), m wandert, s Sprungfeder, i Eis (rutschig), w Geisterbrett (blinkt), t Lichtportal (Eingang) -> x (Ausgang),
@@ -1181,7 +1181,6 @@ const ICON = {
   orb: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="url(#ffOrb)" stroke="#2a1018" stroke-width="1.5"/><circle cx="8.5" cy="8.5" r="2.5" fill="#fff" opacity=".75"/></svg>`,
   jet: `<svg viewBox="0 0 28 28"><path d="M10 20c0 4 4 7 4 7s4-3 4-7z" fill="#ffd56b"/><rect x="8" y="5" width="12" height="16" rx="6" fill="#ff8a3d" stroke="#2a1018" stroke-width="2"/><circle cx="14" cy="11" r="2.5" fill="#fff3b0" stroke="#2a1018" stroke-width="1.5"/></svg>`,
   mag: `<svg viewBox="0 0 28 28"><path d="M6 4v10a8 8 0 0 0 16 0V4h-5v10a3 3 0 0 1-6 0V4z" fill="#ff5f7a" stroke="#2a1018" stroke-width="2" stroke-linejoin="round"/><path d="M6 4h5v4H6zM17 4h5v4h-5z" fill="#ffe2c4" stroke="#2a1018" stroke-width="2"/></svg>`,
-  pass: `<svg viewBox="0 0 28 28"><rect x="3" y="7" width="22" height="14" rx="4" fill="#ffd56b" stroke="#2a1018" stroke-width="2"/><path d="M10 7v14" stroke="#2a1018" stroke-width="2" stroke-dasharray="2 2"/><circle cx="17" cy="14" r="3" fill="#ff8a3d"/></svg>`,
   lock: `<svg viewBox="0 0 24 26"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#c9a3b5" stroke-width="2.5"/><rect x="4" y="11" width="16" height="12" rx="3" fill="#6a4a5a" stroke="#2a1018" stroke-width="2"/><circle cx="12" cy="17" r="2" fill="#2a1018"/></svg>`,
   pause: `<svg viewBox="0 0 20 20"><rect x="4" y="3" width="4.5" height="14" rx="2" fill="#ffd56b"/><rect x="11.5" y="3" width="4.5" height="14" rx="2" fill="#ffd56b"/></svg>`,
 };
@@ -1339,7 +1338,6 @@ function renderUI() {
       <div class="item"><span>${ICON.flame(true)}<span>Alle Flammen anzünden<small>sofort ${MAX_LIVES} von ${MAX_LIVES}</small></span></span><button data-act="refill" ${S.lives >= MAX_LIVES ? 'disabled' : ''}>${PRICES.refill} ${ICON.orb}</button></div>
       <div class="item"><span>${ICON.jet}<span>3 Jetpacks<small>du hast ${S.jet}</small></span></span><button data-act="buyjet">${PRICES.jet3} ${ICON.orb}</button></div>
       <div class="item"><span>${ICON.mag}<span>3 Magnete<small>du hast ${S.mag}</small></span></span><button data-act="buymag">${PRICES.mag3} ${ICON.orb}</button></div>
-      <div class="item"><span>${ICON.pass}<span>Saison-Pass<small>Belohnungen pro Level, kommt in Version 2</small></span></span><button disabled>${PRICES.pass} ${ICON.orb}</button></div>
       <div class="section">Outfits</div>
       <div class="outfits">${Object.entries(OUTFITS).map(([k, [n, c]]) => { const own = S.outfits.includes(k);
         return `<button class="of ${S.outfit === k ? 'sel' : ''}" data-act="outfit" data-k="${k}"><i style="background:${c}"></i>${n}<small>${own ? (S.outfit === k ? 'aktiv' : 'wählen') : PRICES.outfit + ' ' + ICON.orb}</small></button>`; }).join('')}</div>
