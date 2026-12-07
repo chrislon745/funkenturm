@@ -1384,7 +1384,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && scr
 // ---------- Glut kaufen mit Telegram Stars ----------
 // Der kleine Bezahl-Server (bezahl-worker.js bei Cloudflare) erstellt mit dem Bot-Token die Rechnung, das Spiel öffnet sie in Telegram.
 // Ohne PAY_URL bleibt der Kauf online ausgeblendet.
-const PAY_URL = ''; // Adresse des Workers, z. B. 'https://funkenturm-pay.NAME.workers.dev'
+const PAY_URL = 'https://funkenturm-pay.ckxkle.workers.dev'; // Adresse des Bezahl-Workers (Cloudflare)
 const STAR_PACKS = [{ k: 's', glut: 500, stars: 50 }, { k: 'm', glut: 1200, stars: 100, tag: 'beliebt' }, { k: 'l', glut: 3000, stars: 200, tag: 'bester Wert' }];
 let payBusy = false;
 const payOn = () => DEV || (!!PAY_URL && TG.on);
