@@ -1105,8 +1105,8 @@ function hap(kind) {
 // ---------- Telegram Mini App ----------
 // In Telegram kommen dazu: Vollbild, Zurück-Knopf, Schutz vor versehentlichem Schließen, Spielstand in der Telegram-Cloud,
 // Spielername und Einladungslinks mit Werber. Im normalen Browser bleibt alles wie bisher.
-const TG_BOT = ''; // Benutzername des Bots ohne @, z. B. 'FunkenturmBot' (aus BotFather)
-const TG_APP = ''; // Kurzname der Mini App aus BotFather /newapp, z. B. 'spiel'
+const TG_BOT = 'FunkenturmBot'; // Benutzername des Bots ohne @ (aus BotFather)
+const TG_APP = 'spiel'; // Kurzname des Direct Links: t.me/FunkenturmBot/spiel
 TG = (() => {
   const w = window.Telegram && Telegram.WebApp, on = !!(w && w.initData);
   const ver = v => { try { return on && w.isVersionAtLeast(v); } catch (e) { return false; } };
