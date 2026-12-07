@@ -6,7 +6,7 @@
 <title>Funkenturm</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 /* Funkenflug-UI: verspielt und glühend. Runde fette Schrift (Baloo 2 / Nunito), Glutkarten mit Leuchtrand,
    Leben = kleine Funki-Flammen, Währung = Glutperlen, runde hüpfende Knöpfe mit dunklem Sockel. */
@@ -27,18 +27,18 @@ html,body{height:var(--tg-viewport-stable-height,100%)}
 .lives{display:flex;align-items:center;gap:2px}
 .lives svg{width:20px;height:24px}
 .top small{font-size:11px;opacity:.8;margin-left:6px;font-weight:700}
-.cur{display:flex;align-items:center;gap:5px;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:18px;color:var(--gold)}
+.cur{display:flex;align-items:center;gap:5px;font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-weight:800;font-size:18px;color:var(--gold)}
 .cur svg{width:22px;height:22px}
 .ic{display:inline-block;vertical-align:-4px;width:18px;height:18px}
-h1{margin:10px 0 0;font-family:"Baloo 2",system-ui,sans-serif;font-size:50px;font-weight:800;line-height:1;text-align:center;color:#ffb347;transform:rotate(-3deg);
+h1{margin:10px 0 0;font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-size:50px;font-weight:800;line-height:1;text-align:center;color:#ffb347;transform:rotate(-3deg);
   text-shadow:0 3px 0 #a33a10,-2px -2px 0 var(--deep),2px -2px 0 var(--deep),-2px 2px 0 var(--deep),2px 2px 0 var(--deep),0 6px 0 var(--deep),0 0 26px var(--ember)}
-h2{margin:2px 0;font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:28px;line-height:1.1;color:var(--gold);text-shadow:0 3px 0 var(--deep)}
+h2{margin:2px 0;font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-weight:800;font-size:28px;line-height:1.1;color:var(--gold);text-shadow:0 3px 0 var(--deep)}
 .sub{text-align:center;margin:2px 0 4px;font-weight:700;font-size:14px;opacity:.9}
 .story{margin:0;font-style:italic;opacity:.9}
 .goal{margin:0;background:rgba(42,16,24,.6);border-radius:16px;padding:8px 12px;font-weight:700}
 .goal b{color:var(--gold)}
 button{font:inherit;color:inherit;border:0;cursor:pointer}
-.btn{font-family:"Baloo 2",system-ui,sans-serif;font-weight:800;font-size:19px;line-height:1.15;padding:11px 14px;border-radius:999px;color:var(--deep);
+.btn{font-family:"Baloo 2","Nunito",system-ui,sans-serif;font-weight:800;font-size:19px;line-height:1.15;padding:11px 14px;border-radius:999px;color:var(--deep);
   background:linear-gradient(#ffd56b,#ff8a3d);box-shadow:0 6px 0 #a33a10,inset 0 2px 0 #fff7;transition:transform .12s}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a33a10,inset 0 2px 0 #fff7}
@@ -52,8 +52,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .lvl{display:flex;align-items:center;gap:12px;text-align:left;background:var(--card);border-radius:20px;padding:10px 14px;margin:0 3px;
   box-shadow:0 0 0 3px var(--ember),0 6px 0 var(--sock),0 0 18px #ff8a3d55;transition:transform .12s}
 .lvl:hover{transform:translateY(-2px)}
-.lvl .n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--ember) 55%,#c2410c);color:var(--deep);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:19px;box-shadow:inset 0 -3px 0 #0003}
-.lvl b{display:block;font-family:"Baloo 2",sans-serif;font-size:18px;line-height:1.1;color:#fff}
+.lvl .n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--ember) 55%,#c2410c);color:var(--deep);font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:19px;box-shadow:inset 0 -3px 0 #0003}
+.lvl b{display:block;font-family:"Baloo 2","Nunito",sans-serif;font-size:18px;line-height:1.1;color:#fff}
 .lvl small{font-size:13px;opacity:.8}
 .lvl .st{margin-left:auto;flex:none}
 .lvl .st svg{width:22px;height:26px}
@@ -62,66 +62,66 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .lvl:disabled b,.lvl:disabled small{opacity:.55}
 .row{display:flex;gap:10px}
 .row>*{flex:1}
-.boost{background:var(--card);border-radius:18px;padding:10px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;box-shadow:0 0 0 3px #6a4a5a,0 5px 0 var(--sock)}
+.boost{background:var(--card);border-radius:18px;padding:10px;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:16px;box-shadow:0 0 0 3px #6a4a5a,0 5px 0 var(--sock)}
 .boost svg{display:block;width:28px;height:28px;margin:0 auto 2px}
 .boost small{display:block;font-family:Nunito,sans-serif;font-weight:700;font-size:12px;opacity:.8}
 .boost.on{box-shadow:0 0 0 3px var(--gold),0 5px 0 var(--sock),0 0 18px #ffb34799;background:#4a2438}
 .item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:10px 12px;box-shadow:0 0 0 2px #ff8a3d66,0 5px 0 var(--sock)}
-.item>span{display:flex;align-items:center;gap:10px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;color:#fff}
+.item>span{display:flex;align-items:center;gap:10px;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:16px;color:#fff}
 .item>span svg{flex:none;width:28px;height:28px}
 .item small{display:block;font-family:Nunito,sans-serif;font-weight:700;font-size:12px;color:var(--cream);opacity:.8}
-.item button{display:flex;align-items:center;gap:4px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;padding:6px 12px;border-radius:999px;color:var(--deep);background:linear-gradient(#ffd56b,#ff8a3d);box-shadow:0 4px 0 #a33a10;white-space:nowrap}
+.item button{display:flex;align-items:center;gap:4px;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:16px;padding:6px 12px;border-radius:999px;color:var(--deep);background:linear-gradient(#ffd56b,#ff8a3d);box-shadow:0 4px 0 #a33a10;white-space:nowrap}
 .item button svg{width:16px;height:16px}
 .item button:disabled{opacity:.4;cursor:default}
 .outfits{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.of{border-radius:16px;padding:8px 4px;background:var(--card);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:14px;box-shadow:0 0 0 2px #6a4a5a,0 4px 0 var(--sock)}
+.of{border-radius:16px;padding:8px 4px;background:var(--card);font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:14px;box-shadow:0 0 0 2px #6a4a5a,0 4px 0 var(--sock)}
 .of.sel{box-shadow:0 0 0 3px var(--gold),0 4px 0 var(--sock),0 0 14px #ffb34788}
 .of i{display:block;width:28px;height:28px;border-radius:50%;margin:0 auto 4px;border:2.5px solid var(--deep);box-shadow:inset -4px -4px 0 #0003,inset 3px 3px 0 #fff5}
 .of small{display:flex;justify-content:center;align-items:center;gap:3px;font-family:Nunito,sans-serif;font-size:11px;opacity:.85}
 .of small svg{width:12px;height:12px}
-.section{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:18px;color:var(--gold);margin-top:4px}
+.section{font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:18px;color:var(--gold);margin-top:4px}
 .note{font-size:12px;font-weight:700;opacity:.75;text-align:center;margin:0}
 .dev{margin-top:auto;font-size:11px;opacity:.7;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center}
 .dev button{background:rgba(42,16,24,.7);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid #ff8a3d44}
 .pausebtn{pointer-events:auto;position:absolute;top:14px;right:12px;width:50px;height:50px;border-radius:50%;background:rgba(42,16,24,.82);border:2px solid rgba(255,138,61,.55);display:grid;place-items:center}
 .pausebtn svg{width:20px;height:20px}
-.lifeloss{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Baloo 2",sans-serif;font-size:52px;font-weight:800;line-height:1;color:var(--ember);text-shadow:0 3px 0 var(--deep);animation:pop .5s ease-out}
+.lifeloss{display:flex;align-items:center;justify-content:center;gap:10px;font-family:"Baloo 2","Nunito",sans-serif;font-size:52px;font-weight:800;line-height:1;color:var(--ember);text-shadow:0 3px 0 var(--deep);animation:pop .5s ease-out}
 .lifeloss svg{width:54px;height:62px}
 @keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2);opacity:1}100%{transform:scale(1)}}
-.reward{display:flex;align-items:center;justify-content:center;gap:6px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:28px;color:var(--gold);text-shadow:0 3px 0 var(--deep)}
+.reward{display:flex;align-items:center;justify-content:center;gap:6px;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:28px;color:var(--gold);text-shadow:0 3px 0 var(--deep)}
 .reward svg{width:28px;height:28px}
 .reward.bump{animation:bump .14s ease-out}
 @keyframes bump{50%{transform:scale(1.18)}}
 .sl{display:grid;grid-template-columns:72px 1fr 34px;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 0 0 2px var(--plum);font-weight:800}
-.sl b{color:var(--gold);text-align:right;font-family:"Baloo 2",sans-serif}
+.sl b{color:var(--gold);text-align:right;font-family:"Baloo 2","Nunito",sans-serif}
 .sl input{-webkit-appearance:none;appearance:none;width:100%;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--gold),var(--ember));outline:none}
 .sl input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d8,var(--gold) 45%,var(--ember));box-shadow:0 0 0 3px var(--deep),0 0 12px var(--ember);cursor:pointer}
 .sl input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px var(--deep),0 0 12px var(--ember)}
 .wob{animation:wob 1.6s ease-in-out infinite}
 @keyframes wob{50%{transform:translateY(-2px) scale(1.06)}}
 .gi{margin:0;background:var(--card);border-radius:16px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;box-shadow:0 0 0 2px #ff8a3d55}
-.gi figcaption{font-family:"Baloo 2",sans-serif;font-size:14px;font-weight:800}
+.gi figcaption{font-family:"Baloo 2","Nunito",sans-serif;font-size:14px;font-weight:800}
 .vars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:end}
 .vars div{display:flex;flex-direction:column;align-items:center;gap:3px}
 .vars canvas{width:100%;height:auto;border-radius:10px;background:#140810}
 .vars small{font-size:11px;opacity:.7}
 .lockv canvas{filter:saturate(.35) brightness(.6)}
 .boost.locked{opacity:.6;cursor:default}
-#toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);background:rgba(42,16,24,.95);border:2px solid var(--ember);color:var(--cream);padding:9px 16px;border-radius:999px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:15px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:92%;text-align:center}
+#toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%) translateY(10px);background:rgba(42,16,24,.95);border:2px solid var(--ember);color:var(--cream);padding:9px 16px;border-radius:999px;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:15px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;max-width:92%;text-align:center}
 #toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mode{position:relative;background:var(--card);border-radius:18px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:0 0 0 3px var(--ember),0 5px 0 var(--sock),0 0 16px #ff8a3d44;transition:transform .12s}
 .mode:hover{transform:translateY(-2px)}
 .mode svg{width:32px;height:32px}
-.mode b{font-family:"Baloo 2",sans-serif;font-size:16px;line-height:1.1;color:#fff}
+.mode b{font-family:"Baloo 2","Nunito",sans-serif;font-size:16px;line-height:1.1;color:#fff}
 .mode small{font-size:11px;opacity:.8}
-.badge{position:absolute;top:-6px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#ff4d6d;color:#fff;font-style:normal;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:13px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--deep);animation:wob 1.2s ease-in-out infinite}
+.badge{position:absolute;top:-6px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:#ff4d6d;color:#fff;font-style:normal;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:13px;display:grid;place-items:center;box-shadow:0 0 0 2px var(--deep);animation:wob 1.2s ease-in-out infinite}
 .chap .section{display:flex;justify-content:space-between;align-items:baseline}
 .chap .section span{font-size:14px;color:var(--cream);opacity:.85}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .tile{background:var(--card);border-radius:16px;padding:7px 0 5px;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 0 0 2.5px var(--ember),0 4px 0 var(--sock);transition:transform .12s}
 .tile:hover{transform:translateY(-2px)}
-.tile .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--ember) 55%,#c2410c);color:var(--deep);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:16px;box-shadow:inset 0 -3px 0 #0003}
+.tile .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff3b0,var(--ember) 55%,#c2410c);color:var(--deep);font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:16px;box-shadow:inset 0 -3px 0 #0003}
 .tile .n svg{width:18px;height:20px}
 .tile .ts{font-size:10px;letter-spacing:-1px;line-height:1}
 .tile .ts i,.crit span,.wstars i{font-style:normal;color:#5a3a50}
@@ -140,7 +140,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .wcrit{display:grid;grid-template-columns:repeat(3,1fr);font-size:11px;font-weight:700;opacity:.75;margin-top:-6px}
 .reward.rec{font-size:40px;color:#fff;text-shadow:0 3px 0 var(--deep),0 0 20px var(--gold)}
 .days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.day{background:#2a1424;border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 0 0 2px #6a4a5a;font-family:"Baloo 2",sans-serif;font-weight:800}
+.day{background:#2a1424;border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 0 0 2px #6a4a5a;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800}
 .day svg{width:24px;height:24px}
 .day small{font-family:Nunito,sans-serif;font-size:10px;opacity:.8}
 .day.got{opacity:.45}
@@ -148,11 +148,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .day:last-child{grid-column:span 2}
 .task{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:10px 12px;box-shadow:0 0 0 2px #ff8a3d66,0 5px 0 var(--sock)}
 .task>div{flex:1}
-.task b{font-family:"Baloo 2",sans-serif;font-size:15px;color:#fff}
+.task b{font-family:"Baloo 2","Nunito",sans-serif;font-size:15px;color:#fff}
 .task small{font-size:11px;opacity:.8}
 .task .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.12);margin:4px 0 2px;overflow:hidden}
 .task .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--ember));border-radius:4px}
-.task button{display:flex;align-items:center;gap:4px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;color:var(--deep);background:linear-gradient(#ffd56b,#ff8a3d);box-shadow:0 4px 0 #a33a10}
+.task button{display:flex;align-items:center;gap:4px;font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;color:var(--deep);background:linear-gradient(#ffd56b,#ff8a3d);box-shadow:0 4px 0 #a33a10}
 .task button svg{width:15px;height:15px}
 .task button:disabled{opacity:.35;cursor:default}
 .task.claimed{opacity:.55}
@@ -160,7 +160,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .board{display:flex;flex-direction:column;gap:4px}
 .board div{display:grid;grid-template-columns:30px 1fr auto;align-items:center;background:var(--card);border-radius:12px;padding:6px 12px;font-weight:800}
 .board div.me{box-shadow:0 0 0 2px var(--gold);background:#4a2438}
-.board .rk{font-family:"Baloo 2",sans-serif;color:var(--gold)}
+.board .rk{font-family:"Baloo 2","Nunito",sans-serif;color:var(--gold)}
 .board b{color:#fff}
 /* Aufgeräumtes Menü */
 .menu{gap:14px}
@@ -174,16 +174,16 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .dailybar{display:flex;align-items:center;gap:10px;text-align:left;background:linear-gradient(90deg,#5a2f1c,#3a1d2e);border-radius:16px;padding:8px 12px;box-shadow:0 0 0 2px var(--gold),0 0 14px #ffd56b55}
 .dailybar svg{width:30px;height:30px;flex:none;animation:wob 1.4s ease-in-out infinite}
 .dailybar span{flex:1}
-.dailybar b{display:block;font-family:"Baloo 2",sans-serif;font-size:16px;line-height:1.1;color:var(--gold)}
+.dailybar b{display:block;font-family:"Baloo 2","Nunito",sans-serif;font-size:16px;line-height:1.1;color:var(--gold)}
 .dailybar small{font-size:12px;opacity:.85}
 .dailybar i{font-style:normal;font-size:24px;color:var(--gold)}
 .mode{box-shadow:0 0 0 2px #ff8a3d88,0 4px 0 var(--sock)}
 .chap{background:rgba(42,16,24,.55);border-radius:20px;padding:10px 10px 12px}
 .chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .chead span{text-align:center}
-.chead b{display:block;font-family:"Baloo 2",sans-serif;font-size:19px;line-height:1.1;color:var(--gold)}
+.chead b{display:block;font-family:"Baloo 2","Nunito",sans-serif;font-size:19px;line-height:1.1;color:var(--gold)}
 .chead small{font-size:12px;opacity:.8}
-.chead button{width:34px;height:34px;border-radius:50%;background:var(--plum);font-family:"Baloo 2",sans-serif;font-size:24px;line-height:1;color:var(--cream);padding-bottom:3px}
+.chead button{width:34px;height:34px;border-radius:50%;background:var(--plum);font-family:"Baloo 2","Nunito",sans-serif;font-size:24px;line-height:1;color:var(--cream);padding-bottom:3px}
 .chead button:disabled{opacity:.25;cursor:default}
 .grid{gap:6px}
 .tile{background:none;box-shadow:none;padding:2px 0;gap:4px}
@@ -199,6 +199,12 @@ details.dev summary{cursor:pointer;opacity:.6;list-style:none;font-size:11px}
 details.dev[open]{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 details.dev[open] summary{width:100%}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.langs .boost{flex:1;padding:10px 4px;font-size:15px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.pack{position:relative;background:var(--card);border-radius:16px;padding:14px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 0 0 3px var(--ember),0 5px 0 var(--sock);font-family:"Baloo 2","Nunito",sans-serif;font-weight:800;color:#fff}
+.pack svg{width:30px;height:30px}.pack b{font-size:22px;line-height:1;color:var(--gold)}.pack small{font-size:14px;color:var(--cream)}
+.pack:disabled{opacity:.5}
+.ptag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#ff4d6d;color:#fff;font-style:normal;font-size:11px;padding:1px 7px;border-radius:9px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -376,6 +382,209 @@ function mixAt(L, y) {
 function berlinDay(d) { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d || new Date()); }
 function dayDiff(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000); }
 
+// ---------- Sprachen: Deutsch, Englisch, Russisch ----------
+// Texte stehen im Code auf Deutsch; loc() holt die Übersetzung, {0} {1} sind Platzhalter.
+// Erkennung: Telegram-Sprache, sonst Browser; uk/be/kk & Co. bekommen Russisch, alles andere außer Deutsch Englisch.
+function detectLang() {
+  let c = '';
+  try { const u = window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user; c = (u && u.language_code) || ''; } catch (e) {}
+  c = (c || navigator.language || 'de').toLowerCase().slice(0, 2);
+  return c === 'de' ? 'de' : ['ru', 'uk', 'be', 'kk', 'ky', 'uz', 'tg', 'hy', 'az'].includes(c) ? 'ru' : 'en';
+}
+const LANG_NAMES = { de: 'Deutsch', en: 'English', ru: 'Русский' };
+let LANG = 'de';
+const TRL = [
+  // Menü
+  ['Ton', 'Sound', 'Звук'], ['Grafik', 'Graphics', 'Графика'],
+  ['Spielen', 'Play', 'Играть'], ['Level {0} · {1}', 'Level {0} · {1}', 'Уровень {0} · {1}'],
+  ['Tagesbelohnung', 'Daily reward', 'Ежедневная награда'], ['Tag {0} von 7 wartet', 'Day {0} of 7 is waiting', 'Ждёт день {0} из 7'],
+  ['Endlos', 'Endless', 'Бесконечно'], ['Neu', 'New', 'Новое'], ['Aufgaben', 'Tasks', 'Задания'], ['Freunde', 'Friends', 'Друзья'],
+  ['{0} Geschenke', '{0} gifts', 'Подарки: {0}'], ['Rangliste', 'Leaderboard', 'Рейтинг'], ['Kapitel {0}', 'Chapter {0}', 'Глава {0}'],
+  // Vor dem Level
+  ['Ziel:', 'Goal:', 'Цель:'], ['Bestenliste:', 'Leaderboard:', 'Рейтинг:'],
+  ['Platz {0} von {1} unter deinen Freunden', 'Rank {0} of {1} among your friends', 'Место {0} из {1} среди друзей'],
+  ['Geschafft', 'Cleared', 'Пройдено'], ['In {0} s', 'In {0} s', 'За {0} с'], ['Ohne Booster', 'No boosters', 'Без бустеров'],
+  ['Booster mitnehmen', 'Take boosters', 'Взять бустеры'], ['Jetpack', 'Jetpack', 'Джетпак'], ['Magnet', 'Magnet', 'Магнит'],
+  ['{0} übrig · 3 s Flug', '{0} left · 3 s flight', 'Осталось {0} · полёт 3 с'], ['{0} übrig · 15 s', '{0} left · 15 s', 'Осталось {0} · 15 с'],
+  ["Los geht's!", "Let's go!", 'Вперёд!'],
+  ['Steuerung: ← → oder A/D · am Handy links/rechts tippen', 'Controls: ← → or A/D · on phones tap left/right', 'Управление: ← → или A/D · на телефоне касайся слева/справа'],
+  ['Ein Absturz kostet eine Flamme.', 'A fall costs one flame.', 'Падение стоит один огонёк.'], ['Zurück', 'Back', 'Назад'],
+  // Pause, verloren, gewonnen
+  ['Pause', 'Pause', 'Пауза'], ['Weiter', 'Resume', 'Продолжить'], ['Neu starten', 'Restart', 'Заново'], ['kostet 1 Flamme', 'costs 1 flame', 'стоит 1 огонёк'],
+  ['Aufgeben', 'Give up', 'Сдаться'], ['Ton: an', 'Sound: on', 'Звук: вкл'], ['Ton: aus', 'Sound: off', 'Звук: выкл'],
+  ['Neuer Rekord!', 'New record!', 'Новый рекорд!'], ['Pfff… aus!', 'Pfff… out!', 'Пф-ф… погас!'], ['+{0} {1} für die Höhe', '+{0} {1} for the height', '+{0} {1} за высоту'],
+  ['Noch {0} von {1} Flammen', '{0} of {1} flames left', 'Осталось огоньков: {0} из {1}'], ['+15 s und weiter', '+15 s and continue', '+15 с и дальше'],
+  ['Weitermachen', 'Continue', 'Продолжить'], ['Flamme zurück', 'Flame back', 'Огонёк вернётся'], ['Nochmal', 'Retry', 'Ещё раз'], ['Menü', 'Menu', 'Меню'],
+  ['Du hast {0} {1}', 'You have {0} {1}', 'У тебя {0} {1}'],
+  ['Die Sterne sind zurück!', 'The stars are back!', 'Звёзды вернулись!'], ['Besiegt!', 'Defeated!', 'Побеждён!'], ['Geschafft!', 'Cleared!', 'Пройдено!'],
+  ['Bonus für den ersten Abschluss', 'Bonus for the first clear', 'Бонус за первое прохождение'], ['Bonus für neue Sterne', 'Bonus for new stars', 'Бонус за новые звёзды'],
+  ['Neuer Grafikstil frei: Kristall-3D. Du findest ihn oben rechts beim Pinsel.', 'New art style unlocked: Crystal 3D. Find it under the brush at the top right.', 'Открыт новый стиль: Кристалл 3D. Он под кисточкой справа вверху.'],
+  ['Du hast die Nacht gerettet. Im Endlos-Modus geht es weiter, so hoch du kommst.', 'You saved the night. Endless mode goes on, as high as you can climb.', 'Ты спас ночь. В бесконечном режиме можно лезть ещё выше.'],
+  ['Nächstes Level', 'Next level', 'Следующий уровень'],
+  // Keine Flammen, Tagesbelohnung, Aufgaben
+  ['Alle Flammen sind aus', 'All flames are out', 'Все огоньки погасли'], ['Nächste Flamme:', 'Next flame:', 'Следующий огонёк:'],
+  ['Alle Flammen anzünden · {0} {1}', 'Light all flames · {0} {1}', 'Зажечь все огоньки · {0} {1}'], ['Freunde um Flammen bitten', 'Ask friends for flames', 'Попросить огоньки у друзей'],
+  ['Komm jeden Tag vorbei. Am 7. Tag gibt es den großen Preis.', 'Come back every day. Day 7 brings the big prize.', 'Заходи каждый день. На 7-й день — большой приз.'],
+  ['Tag {0}', 'Day {0}', 'День {0}'], ['Abholen: +{0} {1}', 'Claim: +{0} {1}', 'Забрать: +{0} {1}'], ['Später', 'Later', 'Позже'],
+  ['Tagesaufgaben', 'Daily tasks', 'Задания дня'],
+  ['Jeden Tag drei neue Aufgaben, je {0} Glut. Neue gibt es ab Mitternacht. Tagesserie: {1}', 'Three new tasks every day, {0} Embers each. New ones arrive at midnight. Streak: {1}', 'Каждый день три новых задания, по {0} жара. Новые — после полуночи. Серия: {1}'],
+  [' (heute noch nicht abgeholt)', ' (not claimed today yet)', ' (сегодня ещё не забрано)'],
+  // Freunde
+  ['Lade Freunde ein. Die gemeinsame Bestenliste und Flammen-Geschenke kommen bald.', 'Invite friends. A shared leaderboard and flame gifts are coming soon.', 'Приглашай друзей. Общий рейтинг и подарки-огоньки скоро появятся.'],
+  ['Freund einladen', 'Invite a friend', 'Пригласить друга'], ['+100 Glut für jeden Freund, der mitspielt', '+100 Embers for every friend who joins', '+100 жара за каждого друга в игре'],
+  ['Bestenliste Endlos', 'Endless leaderboard', 'Рейтинг: бесконечный режим'], ['Du', 'You', 'Ты'],
+  // Grafik, Ton, Shop
+  ['Grafikstil', 'Art style', 'Стиль графики'],
+  ['Du hast die Nacht gerettet. Kristall-3D ist frei: Wähle deinen Stil.', 'You saved the night. Crystal 3D is unlocked: pick your style.', 'Ты спас ночь. Кристалл 3D открыт: выбери стиль.'],
+  ['Besiege den Nachtfresser am Ende der Geschichte, dann wird Kristall-3D frei.', 'Defeat the Night Eater at the end of the story to unlock Crystal 3D.', 'Победи Ночного Пожирателя в конце истории, и откроется Кристалл 3D.'],
+  ['nach dem letzten Boss', 'after the final boss', 'после последнего босса'], ['Original', 'Original', 'Оригинал'], ['Kristall-3D', 'Crystal 3D', 'Кристалл 3D'],
+  ['Ton & Sprache', 'Sound & language', 'Звук и язык'],
+  ['Musik und Effekte entstehen live im Spiel. Mit Kopfhörern klingt es am besten.', 'Music and effects are created live in the game. Best with headphones.', 'Музыка и эффекты создаются прямо в игре. Лучше всего в наушниках.'],
+  ['Musik', 'Music', 'Музыка'], ['Effekte', 'Effects', 'Эффекты'], ['Sprache', 'Language', 'Язык'],
+  ['Shop', 'Shop', 'Магазин'], ['Glut verdienst du mit Leveln, Sternen, Aufgaben und der Tagesbelohnung.', 'You earn Embers from levels, stars, tasks and the daily reward.', 'Жар даётся за уровни, звёзды, задания и ежедневную награду.'],
+  ['Alle Flammen anzünden', 'Light all flames', 'Зажечь все огоньки'], ['sofort {0} von {0}', 'instantly {0} of {0}', 'сразу {0} из {0}'],
+  ['3 Jetpacks', '3 jetpacks', '3 джетпака'], ['du hast {0}', 'you have {0}', 'у тебя {0}'], ['3 Magnete', '3 magnets', '3 магнита'],
+  ['Outfits', 'Outfits', 'Наряды'], ['aktiv', 'active', 'надето'], ['wählen', 'choose', 'выбрать'],
+  ['Glut', 'Ember', 'Уголёк'], ['Minze', 'Mint', 'Мята'], ['Neon', 'Neon', 'Неон'], ['Gold', 'Gold', 'Золото'],
+  // Glut kaufen (Telegram Stars)
+  ['Glut kaufen', 'Buy Embers', 'Купить жар'], ['mit Telegram Stars', 'with Telegram Stars', 'за Telegram Stars'],
+  ['Glut kaufen geht nur im Spiel in Telegram.', 'Buying Embers only works inside Telegram.', 'Купить жар можно только в Telegram.'],
+  ['Kauf gerade nicht möglich. Versuch es später nochmal.', 'Purchase not possible right now. Please try again later.', 'Покупка сейчас недоступна. Попробуй позже.'],
+  ['Danke! +{0} Glut', 'Thank you! +{0} Embers', 'Спасибо! +{0} жара'], ['Kauf abgebrochen', 'Purchase cancelled', 'Покупка отменена'],
+  ['beliebt', 'popular', 'хит'], ['bester Wert', 'best value', 'выгодно'],
+  // Aufgaben
+  ['Sammle {n} rote Funken', 'Collect {n} red sparks', 'Собери {n} красных искр'], ['Sammle {n} blaue Funken', 'Collect {n} blue sparks', 'Собери {n} синих искр'],
+  ['Sammle {n} gelbe Funken', 'Collect {n} yellow sparks', 'Собери {n} жёлтых искр'], ['Löse {n}× Schub aus', 'Trigger {n} boosts', 'Сделай {n} рывков'],
+  ['Klettere insgesamt {n} m', 'Climb {n} m in total', 'Поднимись в сумме на {n} м'], ['Schaffe {n} Level', 'Beat {n} levels', 'Пройди {n} уровня'],
+  ['Erreiche {n} m im Endlos-Modus', 'Reach {n} m in Endless mode', 'Достигни {n} м в бесконечном режиме'], ['Springe {n}× auf Federn', 'Bounce on springs {n} times', 'Прыгни на пружины {n} раз'],
+  // Meldungen
+  ['Zu wenig Glut: {0} nötig.', 'Not enough Embers: {0} needed.', 'Мало жара: нужно {0}.'],
+  ['Glut gibt es für Level, Sterne und Aufgaben.', 'You get Embers for levels, stars and tasks.', 'Жар дают за уровни, звёзды и задания.'],
+  ['Tag {0}: +{1} Glut', 'Day {0}: +{1} Embers', 'День {0}: +{1} жара'], ['Aufgabe geschafft: {0}', 'Task done: {0}', 'Задание выполнено: {0}'],
+  ['Einladung kopiert. In Telegram öffnet sich hier die Freundesliste.', 'Invite copied. In Telegram your contact list opens here.', 'Приглашение скопировано. В Telegram здесь откроется список друзей.'],
+  ['Spielstand aus Telegram geladen', 'Progress loaded from Telegram', 'Прогресс загружен из Telegram'],
+  ['Willkommen! Für die Einladung gibt es 100 Glut.', 'Welcome! You get 100 Embers for the invite.', 'Добро пожаловать! За приглашение — 100 жара.'],
+  ['+{0} Glut', '+{0} Embers', '+{0} жара'], ['Kein Jetpack mehr. Im Shop gibt es Nachschub.', 'No jetpacks left. Get more in the shop.', 'Джетпаков нет. Пополни в магазине.'],
+  ['Kein Magnet mehr. Im Shop gibt es Nachschub.', 'No magnets left. Get more in the shop.', 'Магнитов нет. Пополни в магазине.'],
+  ['Grafikstil im Spiel: {0}', 'Art style in game: {0}', 'Стиль в игре: {0}'], ['Alle Flammen brennen schon.', 'All flames are already burning.', 'Все огоньки уже горят.'],
+  ['Alle Flammen brennen wieder!', 'All flames are burning again!', 'Все огоньки снова горят!'], ['+3 Jetpacks', '+3 jetpacks', '+3 джетпака'], ['+3 Magnete', '+3 magnets', '+3 магнита'],
+  ['Outfit freigeschaltet!', 'Outfit unlocked!', 'Наряд открыт!'],
+  ['Kommt mit der Telegram-Anbindung: Freunde schicken dir Flammen.', 'Coming soon: friends send you flames.', 'Скоро: друзья будут присылать огоньки.'],
+  ['Hilf Funki, die Nacht zu retten! Spiel mit mir Funkenturm.', 'Help Funki save the night! Play Funkenturm with me.', 'Помоги Функи спасти ночь! Играй со мной в Funkenturm.'],
+  // Ziele und Absturz
+  ['Besiege {0}', 'Defeat {0}', 'Победи: {0}'], ['Rekord: {0} m', 'Record: {0} m', 'Рекорд: {0} м'], ['So hoch du kommst', 'As high as you can', 'Как можно выше'],
+  ['Sammle {0} {1} Funken', 'Collect {0} {1} sparks', 'Собери {0} {1} искр'], ['Erreiche den Gipfel ({0} m)', 'Reach the top ({0} m)', 'Доберись до вершины ({0} м)'], [' in {0} s', ' in {0} s', ' за {0} с'],
+  ['Die Zeit ist abgelaufen.', 'Time is up.', 'Время вышло.'],
+  ['Gipfel erreicht, aber nur {0} von {1} {2} Funken gesammelt.', 'You reached the top but only collected {0} of {1} {2} sparks.', 'Вершина взята, но собрано лишь {0} из {1} {2} искр.'],
+  ['Abgestürzt bei {0} m.', 'Fell at {0} m.', 'Падение на {0} м.'], ['Du bist abgestürzt.', 'You fell.', 'Ты упал.'],
+  ['+1 in {0}', '+1 in {0}', '+1 через {0}'], ['voll', 'full', 'полно'],
+  // Im Spiel
+  ['SCHUB!', 'BOOST!', 'РЫВОК!'], ['ABGEWEHRT', 'BLOCKED', 'ОТРАЖЕНО'], ['TREFFER!', 'HIT!', 'ПОПАДАНИЕ!'],
+  ['REKORD {0} m', 'RECORD {0} m', 'РЕКОРД {0} м'], ['Rekord {0}', 'Record {0}', 'Рекорд {0}'], ['3 gleiche = Schub', '3 alike = boost', '3 одинаковых = рывок'],
+];
+const TR = { en: {}, ru: {} };
+for (const [de, en, ru] of TRL) { TR.en[de] = en; TR.ru[de] = ru; }
+function loc(s, ...a) {
+  let r = s;
+  if (LANG !== 'de') { r = TR[LANG][s]; if (r == null) { if (DEV) console.warn('Übersetzung fehlt:', s); r = s; } }
+  return a.length ? r.replace(/\{(\d)\}/g, (m, i) => a[i]) : r;
+}
+function days(n) {
+  if (LANG === 'de') return n + (n === 1 ? ' Tag' : ' Tage');
+  if (LANG === 'en') return n + (n === 1 ? ' day' : ' days');
+  const a = n % 10, b = n % 100;
+  return n + (a === 1 && b !== 11 ? ' день' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? ' дня' : ' дней');
+}
+// Farbnamen: [im Ziel, im Absturz-Satz] (Russisch: Genitiv Plural passt nach allen Zahlen ab 5)
+const COLN = { de: [{ r: 'rote', b: 'blaue', y: 'gelbe' }, { r: 'roten', b: 'blauen', y: 'gelben' }], en: [{ r: 'red', b: 'blue', y: 'yellow' }], ru: [{ r: 'красных', b: 'синих', y: 'жёлтых' }] };
+function colName(c, alt) { const t = COLN[LANG]; return (alt && t[1] ? t[1] : t[0])[c]; }
+// Level-Texte: [Name, Zielschild, Geschichte, Tipp, Siegtext]; letzter Eintrag ist der Endlos-Modus
+const LV = {
+  en: [
+    ['Dune Path', 'DUNE CREST', 'The night has swallowed every light. Funki, the last spark, sets off for the lighthouse.', 'Grey stone steps are solid. Three sparks of the same colour in a row give you a boost.', 'From the dune crest you see it: the dark lighthouse.'],
+    ['Shell Beach', "BEACH'S END", 'Yellow light glimmers between the shells. Funki gathers it for the long journey.', 'NEW: Orange springs launch you high into the air.', 'Pockets full of sunlight. Onward!'],
+    ['Driftwood', 'OLD JETTY', 'The tide has washed up driftwood. It carries you, but only once.', 'Brown planks are rotten and break after one jump.', 'Over the old jetty you head on to the coast.'],
+    ['Low Tide', 'ROCK ARCH', 'The water is retreating, but not for long. Can you get through the rock arch before the tide returns?', 'Turquoise platforms drift back and forth. You have 55 seconds.', 'Behind you the tide rushes in. Just in time!'],
+    ['Dune Grass', 'LIGHTHOUSE PATH', 'Blue sparks dance in the tall grass. The lighthouse needs cool light for its lens.', 'Collect 12 blue sparks before you reach the top.', "The blue light hums softly in Funki's flame."],
+    ['Tower Door', 'TOWER DOOR', 'The stone steps lead up to the tower door. It has been locked for years.', 'Everything you know so far, all at once.', 'The tower door bursts open. The first window glows again!'],
+    ['Stairwell', 'FIRST FLOOR', 'Inside, everything has crumbled. The beacon needs red light: collect it on your way up.', 'If you reach the top with too little red, the level is lost.', 'Enough red light! The lamps in the stairwell are burning again.'],
+    ['Ghost Steps', 'SECOND FLOOR', 'Some steps are only memories. They flicker into view and vanish again.', 'NEW: Pale ghost planks only hold you while they glow.', 'The ghosts let you pass. A second window glimmers.'],
+    ['Light Portals', 'THIRD FLOOR', 'The old lighthouse keeper left light portals behind. Where might they lead?', 'NEW: Purple portals carry you a stretch upwards.', 'The portals were quicker than expected.'],
+    ['Bell Tower', 'BELL', 'The great bell is silent. Yellow light shall make it ring again.', 'Collect 16 yellow sparks.', 'DONG! The bell rings out across the land.'],
+    ['Frost Chamber', 'THAW', 'Icy air whistles through a broken window. Everything is frozen.', 'NEW: On light blue ice you slide further than you want.', "Funki's warmth thaws the chamber."],
+    ['Lamp Room', 'LAMP ROOM', 'The lamp room waits at the very top. But the stairs crumble behind you.', 'Every platform in the tower. You have 80 seconds.', "You've reached the lamp room. Outside, the storm is raging."],
+    ['Storm Gallery', 'GALLERY', 'The storm rages outside, and ships are waiting at sea. Climb up the gallery.', 'The wind pushes you sideways. You have 75 seconds.', 'The gallery holds. Keep going up!'],
+    ['Hailstorm', 'WEATHER VANE', 'Hail coats everything in ice. Hold on tight, Funki!', 'Ice and wind together. Brake early.', 'The weather vane turns again.'],
+    ['Lightning Rod', 'LIGHTNING ROD', 'Lightning strikes and leaves blue light behind. Catch it!', 'Collect 16 blue sparks.', 'The lightning rod crackles with energy.'],
+    ['Cloudburst', 'CLOUD COVER', 'The rain is so thick that the steps blur.', 'Lots of ghost planks. Wait for the glow.', 'Above you the clouds break open.'],
+    ['Final Steps', 'TOWER TOP', 'The last steps to the top. Something dark waits up there.', 'Everything at once. You have 100 seconds.', 'The top of the tower! But a shadow covers the beacon …'],
+    ['The Shadow', '', 'The Shadow has stolen the light. Only your brightest glow can drive it away.', "BOSS: Every boost hits the Shadow with a beam of light. Three hits and it's defeated. Dodge its dark orbs!", 'The Shadow crumbles. The beacon burns again and the ships find their way home!'],
+    ['Cliff Jump', 'CLIFF EDGE', 'Nearly all the ships are home. Only one is stuck out on the reef. Funki jumps down the cliffs and back up again.', 'The cliffs are wet and steep. Show what the tower taught you.', 'From the cliff edge you spot the stranded ship.'],
+    ['Jellyfish Bay', 'BAY EXIT', 'Jellyfish glow in the bay. They float up and down and are wonderfully soft.', 'NEW: Pink jellyfish float up and down and bounce you a little higher.', 'The jellyfish wave goodbye with their tentacles.'],
+    ['Glowing Plankton', 'LAGOON', 'The sea glows blue. The plankton shows the way to the ship.', 'Collect 16 blue sparks.', 'The lagoon shines like a starry sky.'],
+    ['Sea Spray', 'SURF', 'The surf crashes high. The spray makes the rocks slippery as ice.', 'Wind and wet rocks. You have 75 seconds.', 'Through the surf! The wreck is close.'],
+    ['Shipwreck', "CROW'S NEST", 'The ship is empty. Long arms from the deep pull at its hull.', 'Everything from the reef. You have 95 seconds.', "From the crow's nest you see it: a giant kraken is holding the ship!"],
+    ['The Kraken', '', "The Kraken won't let go of the ship. Four bright hits and it gives up.", 'BOSS: Every boost hits. It spits ink, and its arms whip across the screen. A red line shows you the height beforehand! After each hit a shield protects it briefly.', 'The Kraken dives away. The ship is free! A star shard glitters in its ink …'],
+    ['Sea of Clouds', 'ABOVE THE CLOUDS', 'Stars are vanishing from the sky, one after another. Funki climbs above the clouds to take a look.', 'NEW: Shooting stars fling you high and then fly off. Each one carries you only once.', 'Above the clouds it is quiet and cold.'],
+    ['Moon Leap', 'CRESCENT MOON', 'So close to the moon, everything is lighter. Funki too.', 'Up here you jump higher and fall more slowly.', 'You sit on the crescent moon, dangling your legs.'],
+    ['Northern Lights', 'LIGHT RIBBON', 'The northern lights are fading. Collect stardust to keep them shining.', 'Collect 15 yellow sparks.', 'The northern lights dance in every colour again.'],
+    ['Comet Tail', 'COMET HEAD', 'A comet races past. Its tail is icy and full of stellar wind.', 'Lots of motion, ice and stellar wind. You have 85 seconds.', 'The comet shows you the way to the star gate.'],
+    ['Star Gate', 'STAR GATE', 'Behind the star gate sits the one who eats the stars.', 'Everything you know. You have 110 seconds.', 'The gate opens. Behind it waits a huge, hungry maw …'],
+    ['The Night Eater', '', 'The Night Eater has swallowed the stars. Five bright hits and it must give them all back.', 'BOSS: Every boost hits. Its black orbs chase you, and stars fall from above: watch for the bright stripes! After each hit a shield protects it briefly.', 'The Night Eater bursts and all the stars fly back to the sky. Funki has saved the night!'],
+    ['Endless', '', 'As high as you can go. Every 1500 m the world changes and it gets harder.', '1 Ember per 40 m. Your record goes on the friends leaderboard.', ''],
+  ],
+  ru: [
+    ['Тропа в дюнах', 'ГРЕБЕНЬ ДЮНЫ', 'Ночь проглотила все огни. Функи, последняя искорка, отправляется к маяку.', 'Серые каменные ступени надёжны. Три искры одного цвета подряд дают рывок.', 'С гребня дюны видно его: тёмный маяк.'],
+    ['Ракушечный пляж', 'КОНЕЦ ПЛЯЖА', 'Между ракушками мерцает жёлтый свет. Функи собирает его в долгий путь.', 'НОВОЕ: Оранжевые пружины подбрасывают высоко вверх.', 'Карманы полны солнечного света. Вперёд!'],
+    ['Коряги', 'СТАРЫЙ ПРИЧАЛ', 'Прилив вынес на берег коряги. Они держат, но только один раз.', 'Коричневые доски гнилые и ломаются после прыжка.', 'Через старый причал путь лежит дальше к побережью.'],
+    ['Отлив', 'СКАЛЬНАЯ АРКА', 'Вода отступает, но ненадолго. Успеешь пройти через скальную арку до прилива?', 'Бирюзовые платформы движутся туда-сюда. У тебя 55 секунд.', 'За спиной шумит прилив. В самый последний момент!'],
+    ['Трава на дюнах', 'ДОРОГА К МАЯКУ', 'В высокой траве танцуют синие искры. Маяку нужен холодный свет для линзы.', 'Собери 12 синих искр, пока не доберёшься до вершины.', 'Синий свет тихо гудит в пламени Функи.'],
+    ['Дверь башни', 'ДВЕРЬ БАШНИ', 'Каменные ступени ведут к двери башни. Она заперта уже много лет.', 'Всё, что ты уже знаешь, сразу.', 'Дверь распахивается. Первое окно снова светится!'],
+    ['Лестница', 'ПЕРВЫЙ ЭТАЖ', 'Внутри всё разрушено. Маяку нужен красный свет: собирай его по пути наверх.', 'Если наверху красного окажется мало, уровень проигран.', 'Красного света хватает! На лестнице снова горят лампы.'],
+    ['Призрачные ступени', 'ВТОРОЙ ЭТАЖ', 'Некоторые ступени остались лишь воспоминанием. Они вспыхивают и снова исчезают.', 'НОВОЕ: Светлые призрачные доски держат, только пока светятся.', 'Призраки пропускают дальше. Загорается второе окно.'],
+    ['Порталы света', 'ТРЕТИЙ ЭТАЖ', 'Старый смотритель маяка оставил порталы света. Куда же они ведут?', 'НОВОЕ: Фиолетовые порталы переносят немного выше.', 'Через порталы вышло быстрее, чем думалось.'],
+    ['Колокольня', 'КОЛОКОЛ', 'Большой колокол молчит. Жёлтый свет должен снова заставить его звенеть.', 'Собери 16 жёлтых искр.', 'ДОН! Колокол звонит на всю округу.'],
+    ['Ледяная комната', 'ОТТЕПЕЛЬ', 'Сквозь разбитое окно свистит ледяной воздух. Всё замёрзло.', 'НОВОЕ: По голубому льду скользишь дальше, чем хочется.', 'Тепло Функи растапливает комнату.'],
+    ['Ламповая', 'ЛАМПОВАЯ', 'На самом верху ждёт ламповая. Но лестница рушится позади.', 'Все платформы башни. У тебя 80 секунд.', 'Ламповая достигнута. Снаружи бушует буря.'],
+    ['Штормовая галерея', 'ГАЛЕРЕЯ', 'Снаружи бушует буря, а в море ждут корабли. Поднимайся по галерее.', 'Ветер сносит в сторону. У тебя 75 секунд.', 'Галерея держится. Выше!'],
+    ['Градобой', 'ФЛЮГЕР', 'Град покрывает всё льдом. Держись крепче, Функи!', 'Лёд и ветер вместе. Тормози заранее.', 'Флюгер снова вертится.'],
+    ['Громоотвод', 'ГРОМООТВОД', 'Бьют молнии и оставляют синий свет. Лови его!', 'Собери 16 синих искр.', 'Громоотвод трещит от энергии.'],
+    ['Ливень', 'ПОКРОВ ТУЧ', 'Дождь такой густой, что ступени расплываются.', 'Много призрачных досок. Жди свечения.', 'Над головой расходятся тучи.'],
+    ['Последние ступени', 'ВЕРХУШКА БАШНИ', 'Последние ступени до вершины. Наверху ждёт что-то тёмное.', 'Всё сразу. У тебя 100 секунд.', 'Верхушка башни! Но тень закрывает огонь маяка …'],
+    ['Тень', '', 'Тень украла свет. Только самое яркое сияние может её прогнать.', 'БОСС: Каждый рывок бьёт Тень лучом света. Три попадания — и она побеждена. Уворачивайся от её тёмных шаров!', 'Тень рассыпается. Маяк снова горит, корабли находят дорогу домой!'],
+    ['Прыжок со скалы', 'КРАЙ СКАЛЫ', 'Почти все корабли вернулись. Лишь один застрял на рифе. Функи прыгает вниз по скалам и снова наверх.', 'Скалы мокрые и крутые. Покажи всё, чему научила башня.', 'С края скалы виден севший на мель корабль.'],
+    ['Бухта медуз', 'ВЫХОД ИЗ БУХТЫ', 'В бухте светятся медузы. Они плавают вверх-вниз и чудесно мягкие.', 'НОВОЕ: Розовые медузы плавают вверх-вниз и подкидывают чуть выше.', 'Медузы машут вслед щупальцами.'],
+    ['Светящийся планктон', 'ЛАГУНА', 'Море светится синим. Планктон указывает путь к кораблю.', 'Собери 16 синих искр.', 'Лагуна сияет, как звёздное небо.'],
+    ['Брызги', 'ПРИБОЙ', 'Прибой бьёт высоко. Брызги делают скалы скользкими, как лёд.', 'Ветер и мокрые скалы. У тебя 75 секунд.', 'Сквозь прибой! Обломки корабля совсем близко.'],
+    ['Кораблекрушение', 'ВОРОНЬЁ ГНЕЗДО', 'Корабль пуст. Из глубины длинные щупальца тянут его корпус.', 'Всё с рифа. У тебя 95 секунд.', 'Из вороньего гнезда видно: гигантский кракен держит корабль!'],
+    ['Кракен', '', 'Кракен не отпускает корабль. Четыре ярких попадания — и он сдастся.', 'БОСС: Каждый рывок попадает. Он плюётся чернилами, а щупальца хлещут через весь экран. Красная линия заранее показывает высоту! После каждого попадания его ненадолго защищает щит.', 'Кракен уходит на дно. Корабль свободен! В его чернилах блестит осколок звезды …'],
+    ['Море облаков', 'НАД ОБЛАКАМИ', 'С неба пропадают звёзды, одна за другой. Функи забирается выше облаков, чтобы посмотреть.', 'НОВОЕ: Падающие звёзды подбрасывают высоко и улетают. Каждая несёт только один раз.', 'Над облаками тихо и холодно.'],
+    ['Лунный прыжок', 'ЛУННЫЙ СЕРП', 'Так близко к Луне всё легче. И Функи тоже.', 'Здесь прыжки выше, а падение медленнее.', 'Функи сидит на лунном серпе и болтает ногами.'],
+    ['Северное сияние', 'СВЕТОВАЯ ЛЕНТА', 'Северное сияние бледнеет. Собери звёздную пыль, чтобы оно светилось дальше.', 'Собери 15 жёлтых искр.', 'Северное сияние снова танцует всеми цветами.'],
+    ['Хвост кометы', 'ГОЛОВА КОМЕТЫ', 'Мимо проносится комета. Её хвост ледяной и полон звёздного ветра.', 'Много движения, лёд и звёздный ветер. У тебя 85 секунд.', 'Комета показывает путь к звёздным вратам.'],
+    ['Звёздные врата', 'ЗВЁЗДНЫЕ ВРАТА', 'За звёздными вратами сидит тот, кто ест звёзды.', 'Всё, что ты знаешь. У тебя 110 секунд.', 'Врата открываются. За ними ждёт огромная голодная пасть …'],
+    ['Ночной Пожиратель', '', 'Ночной Пожиратель проглотил звёзды. Пять ярких попаданий — и он вернёт их все.', 'БОСС: Каждый рывок попадает. Его чёрные шары преследуют, а сверху падают звёзды: следи за светлыми полосами! После каждого попадания его ненадолго защищает щит.', 'Ночной Пожиратель лопается, и все звёзды улетают обратно на небо. Функи спас ночь!'],
+    ['Бесконечный режим', '', 'Так высоко, как сможешь. Каждые 1500 м мир меняется, и становится труднее.', 'За каждые 40 м — 1 жар. Твой рекорд попадает в список друзей.', ''],
+  ],
+};
+const XT = {
+  en: { ch: ['The Dunes', 'The Stairwell', 'The Storm', 'The Reef', 'The Starry Sky'], th: ['DUNES', 'STAIRWELL', 'STORM', 'REEF', 'STARRY SKY'],
+    boss: { shadow: ['Shadow', 'the Shadow'], kraken: ['Kraken', 'the Kraken'], eater: ['Night Eater', 'the Night Eater'] } },
+  ru: { ch: ['Дюны', 'Лестница', 'Буря', 'Риф', 'Звёздное небо'], th: ['ДЮНЫ', 'ЛЕСТНИЦА', 'БУРЯ', 'РИФ', 'ЗВЁЗДНОЕ НЕБО'],
+    boss: { shadow: ['Тень', 'Тень'], kraken: ['Кракен', 'Кракена'], eater: ['Ночной Пожиратель', 'Ночного Пожирателя'] } },
+};
+// Deutsche Originale merken, dann beim Umschalten die Spieldaten überschreiben
+XT.de = { lv: [...LEVELS, ENDLESS].map(L => [L.name, L.goalLabel, L.story, L.hint, L.winText]), ch: CHAPTERS.map(c => c[0]), th: THEME_NAME.slice(),
+  boss: Object.fromEntries(Object.entries(BOSS).map(([k, b]) => [k, [b.name, b.acc]])) };
+function applyLang(l) {
+  LANG = LANG_NAMES[l] ? l : 'en'; document.documentElement.lang = LANG;
+  const x = XT[LANG], lt = LANG === 'de' ? x.lv : LV[LANG];
+  [...LEVELS, ENDLESS].forEach((L, i) => { [L.name, L.goalLabel, L.story, L.hint, L.winText] = lt[i]; });
+  CHAPTERS.forEach((c, i) => { c[0] = x.ch[i]; });
+  x.th.forEach((n, i) => { THEME_NAME[i] = n; });
+  for (const k in BOSS) [BOSS[k].name, BOSS[k].acc] = x.boss[k];
+}
+
 // ---------- Spielstand ----------
 const SAVE_KEY = 'funkenturm_v2'; // v2: 18 Level; aus v1 wird alles außer dem Levelfortschritt übernommen
 function fresh() { return { lives: MAX_LIVES, regenAt: 0, stars: 200, jet: 1, mag: 1, outfit: 'glut', outfits: ['glut'], done: [], vol: { music: .8, sfx: .9 }, mute: false, lv: {}, best: 0, daily: { last: '', streak: 0 }, tasks: null, social: null, invited: 0 }; }
@@ -391,6 +600,7 @@ function save() { S.ts = Date.now(); const j = JSON.stringify(S); try { localSto
 var TG = null; // Telegram-Anbindung, wird weiter unten gesetzt
 let S = load();
 const LOAD_TS = S.ts || 0; // Stand dieses Geräts beim Start, zum Vergleich mit der Telegram-Cloud
+applyLang(S.lang || detectLang());
 
 function tickLives() {
   if (S.lives >= MAX_LIVES) { S.regenAt = 0; return; }
@@ -401,11 +611,12 @@ function tickLives() {
 }
 function loseLife() { S.lives = Math.max(0, S.lives - 1); tickLives(); save(); }
 function buy(cost) {
-  if (S.stars < cost) { fx('deny'); hap('error'); toast(`Zu wenig Glut: ${cost} nötig. ${DEV ? 'Test-Glut gibt es im Shop.' : 'Glut gibt es für Level, Sterne und Aufgaben.'}`); return false; }
+  if (S.stars < cost) { fx('deny'); hap('error'); toast(loc('Zu wenig Glut: {0} nötig.', cost) + ' ' + (DEV ? 'Test-Glut gibt es im Shop.' : loc('Glut gibt es für Level, Sterne und Aufgaben.'))); return false; }
   S.stars -= cost; save(); return true;
 }
 function fmt(ms) { ms = Math.max(0, ms); const m = Math.floor(ms / 60000), s = Math.floor(ms % 60000 / 1000); return m + ':' + String(s).padStart(2, '0'); }
-function livesTimer() { tickLives(); return S.lives < MAX_LIVES && S.regenAt ? '+1 in ' + fmt(S.regenAt - Date.now()) : 'voll'; }
+function regenTxt() { tickLives(); return S.lives < MAX_LIVES && S.regenAt ? fmt(S.regenAt - Date.now()) : loc('voll'); }
+function livesTimer() { tickLives(); return S.lives < MAX_LIVES && S.regenAt ? loc('+1 in {0}', fmt(S.regenAt - Date.now())) : loc('voll'); }
 
 // ---------- Hilfen ----------
 const cv = document.getElementById('cv'), mainCtx = cv.getContext('2d');
@@ -419,12 +630,11 @@ function mix(a, b, t) {
 }
 let toastT = 0;
 function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
-const CNAME = { r: 'rote', b: 'blaue', y: 'gelbe' };
 function goalText(L) {
-  if (L.goal.type === 'boss') return 'Besiege ' + BOSS[L.boss].acc;
-  if (L.goal.type === 'endless') return S.best ? `Rekord: ${S.best} m` : 'So hoch du kommst';
-  if (L.goal.type === 'collect') return `Sammle ${L.goal.n} ${CNAME[L.goal.c]} Funken`;
-  return `Erreiche den Gipfel (${L.goal.h / 10} m)` + (L.time ? ` in ${L.time} s` : '');
+  if (L.goal.type === 'boss') return loc('Besiege {0}', BOSS[L.boss].acc);
+  if (L.goal.type === 'endless') return S.best ? loc('Rekord: {0} m', S.best) : loc('So hoch du kommst');
+  if (L.goal.type === 'collect') return loc('Sammle {0} {1} Funken', L.goal.n, colName(L.goal.c));
+  return loc('Erreiche den Gipfel ({0} m)', L.goal.h / 10) + (L.time ? loc(' in {0} s', L.time) : '');
 }
 
 // ---------- Level bauen ----------
@@ -517,7 +727,7 @@ function bookRun() {
 }
 function fail(reason, canCont) {
   loseLife();
-  failInfo = { reason, canCont: canCont && !G.contUsed, timeout: reason.includes('Zeit') };
+  failInfo = { reason, canCont: canCont && !G.contUsed, timeout: reason === loc('Die Zeit ist abgelaufen.') };
   if (curL().endless) {
     const m = Math.round(-G.best / 10), rec = m > S.best, pay = Math.floor(m / 40) - (G.paid || 0);
     G.paid = (G.paid || 0) + Math.max(0, pay); S.stars += Math.max(0, pay);
@@ -581,7 +791,7 @@ function claimDaily() {
   const r = DAILY[st.next - 1]; S.stars += r;
   if (st.next === 7) { S.jet++; S.mag++; }
   save(); fx('daily'); hap('success');
-  toast(`Tag ${st.next}: +${r} Glut` + (st.next === 7 ? ' + Jetpack + Magnet' : ''));
+  toast(loc('Tag {0}: +{1} Glut', st.next, r) + (st.next === 7 ? ` + ${loc('Jetpack')} + ${loc('Magnet')}` : ''));
 }
 const TASK_POOL = [
   { k: 'col_r', t: 'Sammle {n} rote Funken', n: 30 }, { k: 'col_b', t: 'Sammle {n} blaue Funken', n: 30 }, { k: 'col_y', t: 'Sammle {n} gelbe Funken', n: 30 },
@@ -589,6 +799,7 @@ const TASK_POOL = [
   { k: 'endless', t: 'Erreiche {n} m im Endlos-Modus', n: 600 }, { k: 'spring', t: 'Springe {n}× auf Federn', n: 8 },
 ];
 const TASK_REWARD = 30;
+function taskText(t) { const p = TASK_POOL.find(q => q.k === t.k); return loc(p ? p.t : t.t).replace('{n}', t.n); }
 function tasks() {
   const today = berlinDay();
   if (!S.tasks || S.tasks.day !== today) {
@@ -603,7 +814,7 @@ function task(k, v, isMax) {
   for (const t of tasks()) {
     if (t.k !== k || t.p >= t.n) continue;
     t.p = Math.min(t.n, isMax ? Math.max(t.p, v) : t.p + v);
-    if (t.p >= t.n) { toast('Aufgabe geschafft: ' + t.t); fx('task'); }
+    if (t.p >= t.n) { toast(loc('Aufgabe geschafft: {0}', taskText(t))); fx('task'); }
   }
   save();
 }
@@ -1147,11 +1358,11 @@ TG = (() => {
       CS.getItems(keys, (err2, vals) => { if (!err2 && vals) try { cb(JSON.parse(keys.map(k => vals[k] || '').join(''))); } catch (e) {} });
     });
   };
-  T.name = () => T.user && T.user.first_name ? T.user.first_name : 'Du';
+  T.name = () => T.user && T.user.first_name ? T.user.first_name : loc('Du');
   T.inviteLink = () => TG_BOT && TG_APP ? `https://t.me/${TG_BOT}/${TG_APP}?startapp=ref_${T.user ? T.user.id : 0}` : location.href;
   T.share = (link, text) => {
     if (on && ver('6.1')) w.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text));
-    else { try { navigator.clipboard.writeText(text + ' ' + link); } catch (e) {} toast('Einladung kopiert. In Telegram öffnet sich hier die Freundesliste.'); }
+    else { try { navigator.clipboard.writeText(text + ' ' + link); } catch (e) {} toast(loc('Einladung kopiert. In Telegram öffnet sich hier die Freundesliste.')); }
   };
   return T;
 })();
@@ -1159,16 +1370,42 @@ TG = (() => {
 TG.load(c => {
   if (c && typeof c.lives === 'number' && (c.ts || 0) > LOAD_TS) {
     S = Object.assign(fresh(), c); try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {}
-    menuChap = null; renderUI(); toast('Spielstand aus Telegram geladen');
+    applyLang(S.lang || LANG); menuChap = null; renderUI(); toast(loc('Spielstand aus Telegram geladen'));
   }
 });
 // Über einen Einladungslink gekommen: einmalig Willkommens-Glut (die Belohnung für den Werber braucht später den Bot-Server)
 if (TG.start.startsWith('ref_') && !S.ref) {
   S.ref = TG.start.slice(4); S.stars += 100; save();
-  setTimeout(() => toast('Willkommen! Für die Einladung gibt es 100 Glut.'), 800);
+  setTimeout(() => toast(loc('Willkommen! Für die Einladung gibt es 100 Glut.')), 800);
 }
 // Telegram in den Hintergrund: Spiel pausieren
 document.addEventListener('visibilitychange', () => { if (document.hidden && screen === 'play' && G && !G.end) show('pause'); });
+
+// ---------- Glut kaufen mit Telegram Stars ----------
+// Der kleine Bezahl-Server (bezahl-worker.js bei Cloudflare) erstellt mit dem Bot-Token die Rechnung, das Spiel öffnet sie in Telegram.
+// Ohne PAY_URL bleibt der Kauf online ausgeblendet.
+const PAY_URL = ''; // Adresse des Workers, z. B. 'https://funkenturm-pay.NAME.workers.dev'
+const STAR_PACKS = [{ k: 's', glut: 500, stars: 50 }, { k: 'm', glut: 1200, stars: 100, tag: 'beliebt' }, { k: 'l', glut: 3000, stars: 200, tag: 'bester Wert' }];
+let payBusy = false;
+const payOn = () => DEV || (!!PAY_URL && TG.on);
+function buyStars(k) {
+  const p = STAR_PACKS.find(q => q.k === k); if (!p || payBusy) return;
+  const w = window.Telegram && Telegram.WebApp;
+  if (!TG.on || !PAY_URL || !w || !w.openInvoice) { toast(loc('Glut kaufen geht nur im Spiel in Telegram.')); return; }
+  const fail = () => { payBusy = false; toast(loc('Kauf gerade nicht möglich. Versuch es später nochmal.')); renderUI(); };
+  payBusy = true; renderUI();
+  fetch(PAY_URL + '/invoice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ initData: w.initData, pack: k, lang: LANG }) })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(d => w.openInvoice(d.link, status => {
+      payBusy = false;
+      if (status === 'paid') { S.stars += p.glut; S.bought = (S.bought || 0) + p.stars; save(); fx('buy'); hap('success'); toast(loc('Danke! +{0} Glut', p.glut)); }
+      else if (status === 'cancelled') toast(loc('Kauf abgebrochen'));
+      else if (status === 'failed') toast(loc('Kauf gerade nicht möglich. Versuch es später nochmal.'));
+      renderUI();
+    }))
+    .catch(fail);
+}
+
 
 // ---------- Oberfläche ----------
 // Symbole im Funkenflug-Stil (Verläufe stehen im versteckten <svg> am Anfang von <body>)
@@ -1214,17 +1451,17 @@ function renderUI() {
       const [cname, a, b] = CHAPTERS[menuChap];
       let got = 0; for (let i = a; i < b; i++) got += S.lv[i] || 0;
       h = `<div class="panel menu">${hudTop()}
-      <div class="tools"><button data-act="shop" aria-label="Shop">${MICON.shop}</button><button data-act="sound" aria-label="Ton">${MICON.sound}</button><button data-act="gallery" aria-label="Grafik">${MICON.brush}</button></div>
+      <div class="tools"><button data-act="shop" aria-label="${loc('Shop')}">${MICON.shop}</button><button data-act="sound" aria-label="${loc('Ton & Sprache')}">${MICON.sound}</button><button data-act="gallery" aria-label="${loc('Grafik')}">${MICON.brush}</button></div>
       <h1>Funkenturm</h1>
-      <button class="btn play" data-act="pre" data-i="${next}">Spielen<small>Level ${next + 1} · ${LEVELS[next].name}</small></button>
-      ${ds.can ? `<button class="dailybar" data-act="daily">${MICON.chest}<span><b>Tagesbelohnung</b><small>Tag ${ds.next} von 7 wartet</small></span><i>›</i></button>` : ''}
+      <button class="btn play" data-act="pre" data-i="${next}">${loc('Spielen')}<small>${loc('Level {0} · {1}', next + 1, LEVELS[next].name)}</small></button>
+      ${ds.can ? `<button class="dailybar" data-act="daily">${MICON.chest}<span><b>${loc('Tagesbelohnung')}</b><small>${loc('Tag {0} von 7 wartet', ds.next)}</small></span><i>›</i></button>` : ''}
       <div class="modes">
-        <button class="mode" data-act="pre" data-i="${EIDX}">${MICON.inf}<b>Endlos</b><small>${S.best ? S.best + ' m' : 'Neu'}</small></button>
-        <button class="mode" data-act="tasks">${MICON.task}<b>Aufgaben</b><small>${tdone}/3</small>${ot ? `<i class="badge">${ot}</i>` : ''}</button>
-        <button class="mode" data-act="friends">${MICON.friends}<b>Freunde</b><small>${gifts ? gifts + ' Geschenke' : 'Rangliste'}</small>${gifts ? `<i class="badge">${gifts}</i>` : ''}</button>
+        <button class="mode" data-act="pre" data-i="${EIDX}">${MICON.inf}<b>${loc('Endlos')}</b><small>${S.best ? S.best + ' m' : loc('Neu')}</small></button>
+        <button class="mode" data-act="tasks">${MICON.task}<b>${loc('Aufgaben')}</b><small>${tdone}/3</small>${ot ? `<i class="badge">${ot}</i>` : ''}</button>
+        <button class="mode" data-act="friends">${MICON.friends}<b>${loc('Freunde')}</b><small>${gifts ? loc('{0} Geschenke', gifts) : loc('Rangliste')}</small>${gifts ? `<i class="badge">${gifts}</i>` : ''}</button>
       </div>
       <div class="chap">
-        <div class="chead"><button data-act="chap" data-k="-1" ${menuChap === 0 ? 'disabled' : ''}>‹</button><span><b>${cname}</b><small>Kapitel ${menuChap + 1} · ${got}/${(b - a) * 3} ★</small></span><button data-act="chap" data-k="1" ${menuChap === CHAPTERS.length - 1 ? 'disabled' : ''}>›</button></div>
+        <div class="chead"><button data-act="chap" data-k="-1" ${menuChap === 0 ? 'disabled' : ''}>‹</button><span><b>${cname}</b><small>${loc('Kapitel {0}', menuChap + 1)} · ${got}/${(b - a) * 3} ★</small></span><button data-act="chap" data-k="1" ${menuChap === CHAPTERS.length - 1 ? 'disabled' : ''}>›</button></div>
         <div class="grid">${LEVELS.slice(a, b).map((L, k) => {
           const i = a + k, locked = i > 0 && !S.done.includes(i - 1);
           return `<button class="tile ${i === next ? 'next' : ''} ${L.boss ? 'bossT' : ''}" data-act="pre" data-i="${i}" ${locked ? 'disabled' : ''}><span class="n">${L.boss ? MICON.boss : i + 1}</span>${locked ? '' : `<span class="ts">${starRow(S.lv[i] || 0)}</span>`}</button>`;
@@ -1236,112 +1473,118 @@ function renderUI() {
     case 'pre': {
       const end = pre.i === EIDX, n = S.lv[pre.i] || 0;
       const rank = [...FRIENDS.map(f => f[1]), S.best].sort((a, b) => b - a).indexOf(S.best) + 1;
-      h = `<div class="panel">${hudTop()}<h2>${end ? 'Endlos' : (pre.i + 1) + '. ' + L.name}</h2><p class="story">${L.story}</p><p class="goal"><b>Ziel:</b> ${goalText(L)}</p><p class="note" style="text-align:left">${L.hint}</p>
-      ${end ? (FRIENDS.length ? `<p class="goal"><b>Bestenliste:</b> Platz ${rank} von ${FRIENDS.length + 1} unter deinen Freunden</p>` : '') :
-        `<div class="crit"><span class="${n >= 1 ? 'on' : ''}">★ Geschafft</span><span class="${n >= 2 ? 'on' : ''}">★ In ${L.par} s</span><span class="${n >= 3 ? 'on' : ''}">★ Ohne Booster</span></div>`}
-      <div class="section">Booster mitnehmen</div>
-      <div class="row"><button class="boost ${pre.jet ? 'on' : ''}" data-act="tjet">${ICON.jet}Jetpack<small>${S.jet} übrig · 3 s Flug</small></button>
-      <button class="boost ${pre.mag ? 'on' : ''}" data-act="tmag">${ICON.mag}Magnet<small>${S.mag} übrig · 15 s</small></button></div>
-      <button class="btn" data-act="start">Los geht's!</button>
-      <p class="note">Steuerung: ← → oder A/D · am Handy links/rechts tippen<br>Ein Absturz kostet eine Flamme.</p>
-      <button class="btn alt" data-act="menu">Zurück</button></div>`;
+      h = `<div class="panel">${hudTop()}<h2>${end ? L.name : (pre.i + 1) + '. ' + L.name}</h2><p class="story">${L.story}</p><p class="goal"><b>${loc('Ziel:')}</b> ${goalText(L)}</p><p class="note" style="text-align:left">${L.hint}</p>
+      ${end ? (FRIENDS.length ? `<p class="goal"><b>${loc('Bestenliste:')}</b> ${loc('Platz {0} von {1} unter deinen Freunden', rank, FRIENDS.length + 1)}</p>` : '') :
+        `<div class="crit"><span class="${n >= 1 ? 'on' : ''}">★ ${loc('Geschafft')}</span><span class="${n >= 2 ? 'on' : ''}">★ ${loc('In {0} s', L.par)}</span><span class="${n >= 3 ? 'on' : ''}">★ ${loc('Ohne Booster')}</span></div>`}
+      <div class="section">${loc('Booster mitnehmen')}</div>
+      <div class="row"><button class="boost ${pre.jet ? 'on' : ''}" data-act="tjet">${ICON.jet}${loc('Jetpack')}<small>${loc('{0} übrig · 3 s Flug', S.jet)}</small></button>
+      <button class="boost ${pre.mag ? 'on' : ''}" data-act="tmag">${ICON.mag}${loc('Magnet')}<small>${loc('{0} übrig · 15 s', S.mag)}</small></button></div>
+      <button class="btn" data-act="start">${loc("Los geht's!")}</button>
+      <p class="note">${loc('Steuerung: ← → oder A/D · am Handy links/rechts tippen')}<br>${loc('Ein Absturz kostet eine Flamme.')}</p>
+      <button class="btn alt" data-act="menu">${loc('Zurück')}</button></div>`;
       break;
     }
     case 'play':
-      h = `<button class="pausebtn" data-act="pause" aria-label="Pause">${ICON.pause}</button>`;
+      h = `<button class="pausebtn" data-act="pause" aria-label="${loc('Pause')}">${ICON.pause}</button>`;
       break;
     case 'pause':
-      h = `<div class="dim"></div><div class="modal"><h2>Pause</h2><button class="btn" data-act="resume">Weiter</button><button class="btn alt" data-act="pretry">Neu starten<small>kostet 1 Flamme</small></button><button class="btn alt" data-act="giveup">Aufgeben<small>kostet 1 Flamme</small></button><button class="btn alt small" data-act="mute">Ton: ${S.mute ? 'aus' : 'an'}</button></div>`;
+      h = `<div class="dim"></div><div class="modal"><h2>${loc('Pause')}</h2><button class="btn" data-act="resume">${loc('Weiter')}</button><button class="btn alt" data-act="pretry">${loc('Neu starten')}<small>${loc('kostet 1 Flamme')}</small></button><button class="btn alt" data-act="giveup">${loc('Aufgeben')}<small>${loc('kostet 1 Flamme')}</small></button><button class="btn alt small" data-act="mute">${loc(S.mute ? 'Ton: aus' : 'Ton: an')}</button></div>`;
       break;
     case 'fail': {
       const e = failInfo.endless;
-      h = `<div class="dim"></div><div class="modal"><h2>${e && e.rec ? 'Neuer Rekord!' : 'Pfff… aus!'}</h2><p>${failInfo.reason}</p>
-      ${e ? `<div class="reward ${e.rec ? 'rec' : ''}">${e.m} m</div>${e.pay ? `<p>+${e.pay} ${orbS()} für die Höhe</p>` : ''}` : ''}
-      <div class="lifeloss">−1 ${ICON.flameOut}</div><p>Noch ${S.lives} von ${MAX_LIVES} Flammen</p>
-      ${failInfo.canCont ? `<button class="btn gold" data-act="cont">${failInfo.timeout ? '+15 s und weiter' : 'Weitermachen'} · ${PRICES.cont} ${orbS()}<small>Flamme zurück</small></button>` : ''}
-      <div class="row"><button class="btn" data-act="retry">Nochmal</button><button class="btn alt" data-act="menu">Menü</button></div>
-      <p class="note">Du hast ${S.stars} ${orbS()}${DEV ? ' <button class="btn alt small" data-act="teststars">+500 Test-Glut</button>' : ''}</p></div>`;
+      h = `<div class="dim"></div><div class="modal"><h2>${e && e.rec ? loc('Neuer Rekord!') : loc('Pfff… aus!')}</h2><p>${failInfo.reason}</p>
+      ${e ? `<div class="reward ${e.rec ? 'rec' : ''}">${e.m} m</div>${e.pay ? `<p>${loc('+{0} {1} für die Höhe', e.pay, orbS())}</p>` : ''}` : ''}
+      <div class="lifeloss">−1 ${ICON.flameOut}</div><p>${loc('Noch {0} von {1} Flammen', S.lives, MAX_LIVES)}</p>
+      ${failInfo.canCont ? `<button class="btn gold" data-act="cont">${failInfo.timeout ? loc('+15 s und weiter') : loc('Weitermachen')} · ${PRICES.cont} ${orbS()}<small>${loc('Flamme zurück')}</small></button>` : ''}
+      <div class="row"><button class="btn" data-act="retry">${loc('Nochmal')}</button><button class="btn alt" data-act="menu">${loc('Menü')}</button></div>
+      <p class="note">${loc('Du hast {0} {1}', S.stars, orbS())}${DEV ? ' <button class="btn alt small" data-act="teststars">+500 Test-Glut</button>' : ''}</p></div>`;
       break;
     }
     case 'win': {
       const last = cur + 1 >= LEVELS.length;
-      h = `<div class="dim"></div><div class="modal"><h2>${last ? 'Die Sterne sind zurück!' : curL().boss ? 'Besiegt!' : 'Geschafft!'}</h2><p>${curL().winText}</p>
+      h = `<div class="dim"></div><div class="modal"><h2>${last ? loc('Die Sterne sind zurück!') : curL().boss ? loc('Besiegt!') : loc('Geschafft!')}</h2><p>${curL().winText}</p>
       <div class="wstars">${[0, 1, 2].map(() => '<i>★</i>').join('')}</div>
-      <div class="wcrit"><span>Geschafft</span><span>In ${curL().par} s</span><span>Ohne Booster</span></div>
-      <div class="reward">+<span id="rwd">${winInfo.shown}</span> ${ICON.orb}</div>${winInfo.first ? '<p class="note">Bonus für den ersten Abschluss</p>' : winInfo.newStars ? '<p class="note">Bonus für neue Sterne</p>' : ''}
-      ${last ? `${winInfo.first ? '<p class="note" style="color:var(--gold);font-weight:800">Neuer Grafikstil frei: Kristall-3D. Du findest ihn oben rechts beim Pinsel.</p>' : ''}<p class="note">Du hast die Nacht gerettet. Im Endlos-Modus geht es weiter, so hoch du kommst.</p>` : `<button class="btn" data-act="next">Nächstes Level</button>`}
-      <button class="btn alt" data-act="menu">Menü</button></div>`;
+      <div class="wcrit"><span>${loc('Geschafft')}</span><span>${loc('In {0} s', curL().par)}</span><span>${loc('Ohne Booster')}</span></div>
+      <div class="reward">+<span id="rwd">${winInfo.shown}</span> ${ICON.orb}</div>${winInfo.first ? `<p class="note">${loc('Bonus für den ersten Abschluss')}</p>` : winInfo.newStars ? `<p class="note">${loc('Bonus für neue Sterne')}</p>` : ''}
+      ${last ? `${winInfo.first ? `<p class="note" style="color:var(--gold);font-weight:800">${loc('Neuer Grafikstil frei: Kristall-3D. Du findest ihn oben rechts beim Pinsel.')}</p>` : ''}<p class="note">${loc('Du hast die Nacht gerettet. Im Endlos-Modus geht es weiter, so hoch du kommst.')}</p>` : `<button class="btn" data-act="next">${loc('Nächstes Level')}</button>`}
+      <button class="btn alt" data-act="menu">${loc('Menü')}</button></div>`;
       break;
     }
     case 'nolives':
-      h = `<div class="panel">${hudTop()}<h2>Alle Flammen sind aus</h2><div class="lifeloss">${ICON.flameOut}</div><p style="text-align:center">Nächste Flamme: <b id="livesTimer">${livesTimer().replace('+1 in ','')}</b></p>
-      <button class="btn gold" data-act="refill">Alle Flammen anzünden · ${PRICES.refill} ${orbS()}</button>
-      <button class="btn alt" data-act="friends">Freunde um Flammen bitten</button>
-      <button class="btn alt" data-act="menu">Zurück</button></div>`;
+      h = `<div class="panel">${hudTop()}<h2>${loc('Alle Flammen sind aus')}</h2><div class="lifeloss">${ICON.flameOut}</div><p style="text-align:center">${loc('Nächste Flamme:')} <b id="livesTimer">${regenTxt()}</b></p>
+      <button class="btn gold" data-act="refill">${loc('Alle Flammen anzünden · {0} {1}', PRICES.refill, orbS())}</button>
+      ${payOn() ? `<button class="btn alt" data-act="shop">${loc('Glut kaufen')}<small>${loc('mit Telegram Stars')}</small></button>` : ''}
+      <button class="btn alt" data-act="friends">${loc('Freunde um Flammen bitten')}</button>
+      <button class="btn alt" data-act="menu">${loc('Zurück')}</button></div>`;
       break;
     case 'daily': {
       const ds = dailyState();
-      h = `<div class="dim"></div><div class="modal"><h2>Tagesbelohnung</h2><p>Komm jeden Tag vorbei. Am 7. Tag gibt es den großen Preis.</p>
-      <div class="days">${DAILY.map((r, k) => `<div class="day ${k + 1 < ds.next ? 'got' : k + 1 === ds.next ? 'now' : ''}"><small>Tag ${k + 1}</small>${k === 6 ? MICON.chest : ICON.orb}<b>${r}</b></div>`).join('')}</div>
-      <button class="btn gold" data-act="claimdaily">Abholen: +${DAILY[ds.next - 1]} ${orbS()}${ds.next === 7 ? ' + Jetpack + Magnet' : ''}</button>
-      <button class="btn alt small" data-act="menu">Später</button></div>`;
+      h = `<div class="dim"></div><div class="modal"><h2>${loc('Tagesbelohnung')}</h2><p>${loc('Komm jeden Tag vorbei. Am 7. Tag gibt es den großen Preis.')}</p>
+      <div class="days">${DAILY.map((r, k) => `<div class="day ${k + 1 < ds.next ? 'got' : k + 1 === ds.next ? 'now' : ''}"><small>${loc('Tag {0}', k + 1)}</small>${k === 6 ? MICON.chest : ICON.orb}<b>${r}</b></div>`).join('')}</div>
+      <button class="btn gold" data-act="claimdaily">${loc('Abholen: +{0} {1}', DAILY[ds.next - 1], orbS())}${ds.next === 7 ? ` + ${loc('Jetpack')} + ${loc('Magnet')}` : ''}</button>
+      <button class="btn alt small" data-act="menu">${loc('Später')}</button></div>`;
       break;
     }
     case 'tasks': {
       const ds = dailyState();
-      h = `<div class="panel">${hudTop()}<h2>Tagesaufgaben</h2><p class="note" style="text-align:left">Jeden Tag drei neue Aufgaben, je ${TASK_REWARD} Glut. Neue gibt es ab Mitternacht. Tagesserie: ${S.daily.streak || 0} ${S.daily.streak === 1 ? 'Tag' : 'Tage'}${ds.can ? ' (heute noch nicht abgeholt)' : ''}.</p>
-      ${tasks().map((t, k) => `<div class="task ${t.claimed ? 'claimed' : ''}"><div><b>${t.t}</b><div class="bar"><i style="width:${100 * t.p / t.n}%"></i></div><small>${t.p} / ${t.n}</small></div>
+      h = `<div class="panel">${hudTop()}<h2>${loc('Tagesaufgaben')}</h2><p class="note" style="text-align:left">${loc('Jeden Tag drei neue Aufgaben, je {0} Glut. Neue gibt es ab Mitternacht. Tagesserie: {1}', TASK_REWARD, days(S.daily.streak || 0))}${ds.can ? loc(' (heute noch nicht abgeholt)') : ''}.</p>
+      ${tasks().map((t, k) => `<div class="task ${t.claimed ? 'claimed' : ''}"><div><b>${taskText(t)}</b><div class="bar"><i style="width:${100 * t.p / t.n}%"></i></div><small>${t.p} / ${t.n}</small></div>
         ${t.claimed ? '<span class="ok">✓</span>' : `<button data-act="claimtask" data-k="${k}" ${t.p < t.n ? 'disabled' : ''}>+${TASK_REWARD} ${ICON.orb}</button>`}</div>`).join('')}
-      <button class="btn alt" data-act="menu">Zurück</button></div>`;
+      <button class="btn alt" data-act="menu">${loc('Zurück')}</button></div>`;
       break;
     }
     case 'friends': {
       const so = social(), board = [...FRIENDS.map(([n, m]) => ({ n, m })), { n: TG.name(), m: S.best, me: true }].sort((a, b) => b.m - a.m);
-      h = `<div class="panel">${hudTop()}<h2>Freunde</h2>
-      <p class="note" style="text-align:left">${DEV ? 'Beispiel-Freunde zum Ausprobieren. Echte Freunde, Bestenliste und Geschenke kommen mit dem Bot-Server.' : 'Lade Freunde ein. Die gemeinsame Bestenliste und Flammen-Geschenke kommen bald.'}</p>
-      <button class="btn gold" data-act="invite">Freund einladen<small>+100 Glut für jeden Freund, der mitspielt</small></button>
-      <div class="section">Bestenliste Endlos</div>
+      h = `<div class="panel">${hudTop()}<h2>${loc('Freunde')}</h2>
+      <p class="note" style="text-align:left">${DEV ? 'Beispiel-Freunde zum Ausprobieren. Echte Freunde, Bestenliste und Geschenke kommen mit dem Bot-Server.' : loc('Lade Freunde ein. Die gemeinsame Bestenliste und Flammen-Geschenke kommen bald.')}</p>
+      <button class="btn gold" data-act="invite">${loc('Freund einladen')}<small>${loc('+100 Glut für jeden Freund, der mitspielt')}</small></button>
+      <div class="section">${loc('Bestenliste Endlos')}</div>
       <div class="board">${board.map((r, k) => `<div class="${r.me ? 'me' : ''}"><span class="rk">${k + 1}</span><b>${r.n}</b><span>${r.m} m</span></div>`).join('')}</div>
       ${FRIENDS.length ? `<div class="section">Geschenke</div>
       ${so.gifts.length ? so.gifts.map(n => `<div class="item"><span>${ICON.flame(true)}<span>${n} schickt dir eine Flamme<small>${S.lives >= MAX_LIVES ? 'Deine Flammen sind voll' : 'Nimm sie an'}</small></span></span><button data-act="gift" data-k="${n}" ${S.lives >= MAX_LIVES ? 'disabled' : ''}>Annehmen</button></div>`).join('') : '<p class="note">Heute keine Geschenke mehr.</p>'}
       <div class="section">Flammen verschenken</div>
       ${FRIENDS.map(([n]) => `<div class="item"><span>${MICON.friend}<span>${n}</span></span><button data-act="send" data-k="${n}" ${so.sent.includes(n) ? 'disabled' : ''}>${so.sent.includes(n) ? 'Geschickt' : 'Schicken'}</button></div>`).join('')}` : ''}
       ${DEV ? '<div class="dev">Prototyp: <button data-act="joinsim">Beitritt eines Freundes simulieren</button></div>' : ''}
-      <button class="btn alt" data-act="menu">Zurück</button></div>`;
+      <button class="btn alt" data-act="menu">${loc('Zurück')}</button></div>`;
       break;
     }
     case 'gallery': {
       const secs = [...new Set(GALLERY.map(it => it.sec))];
       const open = styleOpen('mix');
-      h = `<div class="panel"><h2>Grafikstil</h2>
-      <p class="note" style="text-align:left">${open ? 'Du hast die Nacht gerettet. Kristall-3D ist frei: Wähle deinen Stil.' : 'Besiege den Nachtfresser am Ende der Geschichte, dann wird Kristall-3D frei.'}</p>
-      <div class="row">${STYLES.map(s => styleOpen(s) ? `<button class="boost ${STYLE === s ? 'on' : ''}" data-act="style" data-k="${s}">${STYLE_NAMES[s]}</button>`
-        : `<button class="boost locked" disabled>${ICON.lock}${STYLE_NAMES[s]}<small>nach dem letzten Boss</small></button>`).join('')}</div>
+      h = `<div class="panel"><h2>${loc('Grafikstil')}</h2>
+      <p class="note" style="text-align:left">${open ? loc('Du hast die Nacht gerettet. Kristall-3D ist frei: Wähle deinen Stil.') : loc('Besiege den Nachtfresser am Ende der Geschichte, dann wird Kristall-3D frei.')}</p>
+      <div class="row">${STYLES.map(s => styleOpen(s) ? `<button class="boost ${STYLE === s ? 'on' : ''}" data-act="style" data-k="${s}">${loc(STYLE_NAMES[s])}</button>`
+        : `<button class="boost locked" disabled>${ICON.lock}${loc(STYLE_NAMES[s])}<small>${loc('nach dem letzten Boss')}</small></button>`).join('')}</div>
       ${!DEV ? '' : secs.map(sec => `<div class="section">${sec}</div>${GALLERY.map((it, i) => it.sec !== sec ? '' :
         `<figure class="gi"><figcaption>${it.name}</figcaption><div class="vars">${STYLES.map(s =>
           `<div class="${styleOpen(s) ? '' : 'lockv'}"><canvas data-g="${i}" data-s="${s}" width="${it.w}" height="${it.h}"></canvas><small>${styleOpen(s) ? '' : '🔒 '}${STYLE_NAMES[s]}</small></div>`).join('')}</div></figure>`).join('')}`).join('')}
-      <button class="btn alt" data-act="menu">Zurück</button></div>`;
+      <button class="btn alt" data-act="menu">${loc('Zurück')}</button></div>`;
       break;
     }
     case 'sound':
-      h = `<div class="panel">${hudTop()}<h2>Ton</h2>
-      <p class="note" style="text-align:left">Musik und Effekte entstehen live im Spiel. Mit Kopfhörern klingt es am besten.</p>
-      <label class="sl"><span>Musik</span><input type="range" min="0" max="100" value="${Math.round(S.vol.music * 100)}" data-vol="music"><b>${Math.round(S.vol.music * 100)}</b></label>
-      <label class="sl"><span>Effekte</span><input type="range" min="0" max="100" value="${Math.round(S.vol.sfx * 100)}" data-vol="sfx"><b>${Math.round(S.vol.sfx * 100)}</b></label>
-      <button class="btn alt" data-act="mute">Ton: ${S.mute ? 'aus' : 'an'}</button>
-      <button class="btn alt" data-act="menu">Zurück</button></div>`;
+      h = `<div class="panel">${hudTop()}<h2>${loc('Ton & Sprache')}</h2>
+      <div class="section">${loc('Sprache')}</div>
+      <div class="row langs">${Object.entries(LANG_NAMES).map(([k, n]) => `<button class="boost ${LANG === k ? 'on' : ''}" data-act="lang" data-k="${k}">${n}</button>`).join('')}</div>
+      <div class="section">${loc('Ton')}</div>
+      <p class="note" style="text-align:left">${loc('Musik und Effekte entstehen live im Spiel. Mit Kopfhörern klingt es am besten.')}</p>
+      <label class="sl"><span>${loc('Musik')}</span><input type="range" min="0" max="100" value="${Math.round(S.vol.music * 100)}" data-vol="music"><b>${Math.round(S.vol.music * 100)}</b></label>
+      <label class="sl"><span>${loc('Effekte')}</span><input type="range" min="0" max="100" value="${Math.round(S.vol.sfx * 100)}" data-vol="sfx"><b>${Math.round(S.vol.sfx * 100)}</b></label>
+      <button class="btn alt" data-act="mute">${loc(S.mute ? 'Ton: aus' : 'Ton: an')}</button>
+      <button class="btn alt" data-act="menu">${loc('Zurück')}</button></div>`;
       break;
     case 'shop':
-      h = `<div class="panel">${hudTop()}<h2>Shop</h2>
-      ${DEV ? `<p class="note">Prototyp: Test-Glut, keine echte Zahlung. In Telegram kauft man Glut später mit Telegram Stars.</p>
-      <button class="btn alt small" data-act="teststars">+500 Test-Glut</button>` : '<p class="note">Glut verdienst du mit Leveln, Sternen, Aufgaben und der Tagesbelohnung.</p>'}
-      <div class="item"><span>${ICON.flame(true)}<span>Alle Flammen anzünden<small>sofort ${MAX_LIVES} von ${MAX_LIVES}</small></span></span><button data-act="refill" ${S.lives >= MAX_LIVES ? 'disabled' : ''}>${PRICES.refill} ${ICON.orb}</button></div>
-      <div class="item"><span>${ICON.jet}<span>3 Jetpacks<small>du hast ${S.jet}</small></span></span><button data-act="buyjet">${PRICES.jet3} ${ICON.orb}</button></div>
-      <div class="item"><span>${ICON.mag}<span>3 Magnete<small>du hast ${S.mag}</small></span></span><button data-act="buymag">${PRICES.mag3} ${ICON.orb}</button></div>
-      <div class="section">Outfits</div>
+      h = `<div class="panel">${hudTop()}<h2>${loc('Shop')}</h2>
+      ${payOn() ? `<div class="section">${loc('Glut kaufen')}</div>
+      <div class="packs">${STAR_PACKS.map(p => `<button class="pack" data-act="buystars" data-k="${p.k}" ${payBusy ? 'disabled' : ''}>${p.tag ? `<i class="ptag">${loc(p.tag)}</i>` : ''}${ICON.orb}<b>${p.glut}</b><small>${p.stars} ⭐</small></button>`).join('')}</div>` : ''}
+      ${DEV ? `<p class="note">Prototyp: Test-Glut, keine echte Zahlung. Echte Käufe laufen über Telegram Stars (PAY_URL).</p>
+      <button class="btn alt small" data-act="teststars">+500 Test-Glut</button>` : `<p class="note">${loc('Glut verdienst du mit Leveln, Sternen, Aufgaben und der Tagesbelohnung.')}</p>`}
+      <div class="item"><span>${ICON.flame(true)}<span>${loc('Alle Flammen anzünden')}<small>${loc('sofort {0} von {0}', MAX_LIVES)}</small></span></span><button data-act="refill" ${S.lives >= MAX_LIVES ? 'disabled' : ''}>${PRICES.refill} ${ICON.orb}</button></div>
+      <div class="item"><span>${ICON.jet}<span>${loc('3 Jetpacks')}<small>${loc('du hast {0}', S.jet)}</small></span></span><button data-act="buyjet">${PRICES.jet3} ${ICON.orb}</button></div>
+      <div class="item"><span>${ICON.mag}<span>${loc('3 Magnete')}<small>${loc('du hast {0}', S.mag)}</small></span></span><button data-act="buymag">${PRICES.mag3} ${ICON.orb}</button></div>
+      <div class="section">${loc('Outfits')}</div>
       <div class="outfits">${Object.entries(OUTFITS).map(([k, [n, c]]) => { const own = S.outfits.includes(k);
-        return `<button class="of ${S.outfit === k ? 'sel' : ''}" data-act="outfit" data-k="${k}"><i style="background:${c}"></i>${n}<small>${own ? (S.outfit === k ? 'aktiv' : 'wählen') : PRICES.outfit + ' ' + ICON.orb}</small></button>`; }).join('')}</div>
-      <button class="btn alt" data-act="menu">Zurück</button></div>`;
+        return `<button class="of ${S.outfit === k ? 'sel' : ''}" data-act="outfit" data-k="${k}"><i style="background:${c}"></i>${loc(n)}<small>${own ? (S.outfit === k ? loc('aktiv') : loc('wählen')) : PRICES.outfit + ' ' + ICON.orb}</small></button>`; }).join('')}</div>
+      <button class="btn alt" data-act="menu">${loc('Zurück')}</button></div>`;
       break;
   }
   ui.innerHTML = h;
@@ -1366,16 +1609,18 @@ function act(a, d) {
   if (ACT_SND[a]) { fx(ACT_SND[a]); hap('light'); }
   switch (a) {
     case 'sound': show('sound'); break;
+    case 'lang': S.lang = d.k; save(); applyLang(d.k); fx('toggle', true); renderUI(); break;
+    case 'buystars': fx('tap'); buyStars(d.k); break;
     case 'chap': menuChap = Math.max(0, Math.min(CHAPTERS.length - 1, menuChap + +d.k)); fx('toggle', true); renderUI(); break;
     case 'daily': show('daily'); break;
     case 'claimdaily': claimDaily(); show('menu'); break;
     case 'tasks': show('tasks'); break;
-    case 'claimtask': { const t = tasks()[+d.k]; if (t && t.p >= t.n && !t.claimed) { t.claimed = true; S.stars += TASK_REWARD; save(); fx('buy'); hap('medium'); toast('+' + TASK_REWARD + ' Glut'); } renderUI(); break; }
+    case 'claimtask': { const t = tasks()[+d.k]; if (t && t.p >= t.n && !t.claimed) { t.claimed = true; S.stars += TASK_REWARD; save(); fx('buy'); hap('medium'); toast(loc('+{0} Glut', TASK_REWARD)); } renderUI(); break; }
     case 'friends': show('friends'); break;
     case 'gift': { const so = social(); if (S.lives < MAX_LIVES && so.gifts.includes(d.k)) { so.gifts = so.gifts.filter(n => n !== d.k); S.lives++; tickLives(); save(); fx('refill'); hap('success'); toast('Flamme von ' + d.k + ' angenommen'); } renderUI(); break; }
     case 'send': { const so = social(); if (!so.sent.includes(d.k)) { so.sent.push(d.k); save(); fx('toggle', true); hap('light'); toast('Flamme an ' + d.k + ' geschickt'); } renderUI(); break; }
     case 'invite': {
-      TG.share(TG.inviteLink(), 'Hilf Funki, die Nacht zu retten! Spiel mit mir Funkenturm.');
+      TG.share(TG.inviteLink(), loc('Hilf Funki, die Nacht zu retten! Spiel mit mir Funkenturm.'));
       fx('tap'); break;
     }
     case 'joinsim': S.invited++; S.stars += 100; save(); fx('daily'); toast('Ein Freund spielt mit: +100 Glut'); renderUI(); break;
@@ -1384,8 +1629,8 @@ function act(a, d) {
     case 'newday': S.daily.last = berlinDay(new Date(Date.now() - 86400000)); S.tasks = null; S.social = null; save(); toast('Prototyp: neuer Tag'); renderUI(); break;
     case 'mute': S.mute = !S.mute; save(); if (AU) AU.applyVol(); if (!S.mute) fx('toggle', true); renderUI(); break;
     case 'pre': pre = { i: +d.i, jet: false, mag: false }; show('pre'); break;
-    case 'tjet': if (S.jet > 0) { pre.jet = !pre.jet; fx('toggle', pre.jet); hap('light'); } else toast('Kein Jetpack mehr. Im Shop gibt es Nachschub.'); renderUI(); break;
-    case 'tmag': if (S.mag > 0) { pre.mag = !pre.mag; fx('toggle', pre.mag); hap('light'); } else toast('Kein Magnet mehr. Im Shop gibt es Nachschub.'); renderUI(); break;
+    case 'tjet': if (S.jet > 0) { pre.jet = !pre.jet; fx('toggle', pre.jet); hap('light'); } else toast(loc('Kein Jetpack mehr. Im Shop gibt es Nachschub.')); renderUI(); break;
+    case 'tmag': if (S.mag > 0) { pre.mag = !pre.mag; fx('toggle', pre.mag); hap('light'); } else toast(loc('Kein Magnet mehr. Im Shop gibt es Nachschub.')); renderUI(); break;
     case 'start': startLevel(pre.i); break;
     case 'menu': G = null; show('menu'); break;
     case 'shop': show('shop'); break;
@@ -1395,7 +1640,7 @@ function act(a, d) {
       const p = ui.querySelector('.panel'), sp = p ? p.scrollTop : 0;
       S.style = d.k; STYLE = d.k; save(); renderUI(); fx('toggle', true);
       const p2 = ui.querySelector('.panel'); if (p2) p2.scrollTop = sp;
-      toast('Grafikstil im Spiel: ' + STYLE_NAMES[d.k]); break;
+      toast(loc('Grafikstil im Spiel: {0}', loc(STYLE_NAMES[d.k]))); break;
     }
     case 'pause': show('pause'); break;
     case 'resume': show('play'); break;
@@ -1405,17 +1650,17 @@ function act(a, d) {
     case 'cont': if (buy(PRICES.cont)) continueRun(); else renderUI(); break;
     case 'next': pre = { i: cur + 1, jet: false, mag: false }; G = null; show('pre'); break;
     case 'refill':
-      if (S.lives >= MAX_LIVES) { toast('Alle Flammen brennen schon.'); break; }
-      if (buy(PRICES.refill)) { S.lives = MAX_LIVES; S.regenAt = 0; save(); toast('Alle Flammen brennen wieder!'); fx('refill'); hap('success'); show(screen === 'nolives' ? 'menu' : screen); }
+      if (S.lives >= MAX_LIVES) { toast(loc('Alle Flammen brennen schon.')); break; }
+      if (buy(PRICES.refill)) { S.lives = MAX_LIVES; S.regenAt = 0; save(); toast(loc('Alle Flammen brennen wieder!')); fx('refill'); hap('success'); show(screen === 'nolives' ? 'menu' : screen); }
       break;
-    case 'buyjet': if (buy(PRICES.jet3)) { S.jet += 3; save(); fx('buy'); hap('medium'); toast('+3 Jetpacks'); } renderUI(); break;
-    case 'buymag': if (buy(PRICES.mag3)) { S.mag += 3; save(); fx('buy'); hap('medium'); toast('+3 Magnete'); } renderUI(); break;
+    case 'buyjet': if (buy(PRICES.jet3)) { S.jet += 3; save(); fx('buy'); hap('medium'); toast(loc('+3 Jetpacks')); } renderUI(); break;
+    case 'buymag': if (buy(PRICES.mag3)) { S.mag += 3; save(); fx('buy'); hap('medium'); toast(loc('+3 Magnete')); } renderUI(); break;
     case 'outfit':
       if (S.outfits.includes(d.k)) { S.outfit = d.k; fx('toggle', true); }
-      else if (buy(PRICES.outfit)) { S.outfits.push(d.k); S.outfit = d.k; fx('buy'); hap('medium'); toast('Outfit freigeschaltet!'); }
+      else if (buy(PRICES.outfit)) { S.outfits.push(d.k); S.outfit = d.k; fx('buy'); hap('medium'); toast(loc('Outfit freigeschaltet!')); }
       save(); renderUI(); break;
     case 'teststars': S.stars += 500; save(); fx('buy'); toast('+500 Test-Glut'); renderUI(); break;
-    case 'friend': toast('Kommt mit der Telegram-Anbindung: Freunde schicken dir Flammen.'); break;
+    case 'friend': toast(loc('Kommt mit der Telegram-Anbindung: Freunde schicken dir Flammen.')); break;
     case 'ff': if (S.regenAt) { S.regenAt -= REGEN_MS; tickLives(); save(); toast('Flammen-Uhr 30 Minuten vorgespult'); } else toast('Alle Flammen brennen, die Uhr läuft nicht.'); renderUI(); break;
     case 'reset': if (resetArmed) { S = fresh(); save(); resetArmed = false; toast('Spielstand zurückgesetzt'); } else resetArmed = true; renderUI(); break;
   }
@@ -1425,7 +1670,7 @@ setInterval(() => {
   const before = S.lives, txt = livesTimer();
   if (S.lives !== before && screen !== 'play') { renderUI(); return; }
   if (a) a.textContent = txt;
-  if (b) b.textContent = txt.replace('+1 in ', '');
+  if (b) b.textContent = regenTxt();
 }, 1000);
 
 // ---------- Eingabe ----------
@@ -1461,14 +1706,14 @@ function collect(s) {
     g.P.vy = -BOOST; g.chain = []; g.jetT = 0; g.boosts++; task('boost', 1);
     burst(g.P.x, g.P.y - 16, COLORS[s.c], 30, 320);
     ring(g.P.x, g.P.y - 16, COLORS[s.c], 150, .45);
-    floatText(g.P.x, g.P.y - 50, 'SCHUB!', COLORS[s.c]);
+    floatText(g.P.x, g.P.y - 50, loc('SCHUB!'), COLORS[s.c]);
     g.hitstop = .07; g.shake = Math.max(g.shake, .45); g.flashC = COLORS[s.c]; g.flashA = .35;
     fx('boost'); hap('medium');
     const b = g.boss;
     if (b && !b.dead && b.shield > 0) {
       // Schild nach einem Treffer: der Strahl prallt ab, damit der Kampf nicht in Sekunden vorbei ist
       g.beam = { x: g.P.x, y: g.P.y - 16, c: COLORS[s.c], t: .3 };
-      ring(b.x, b.y, '#bfe8ff', 95, .4); floatText(b.x, b.y + 80, 'ABGEWEHRT', '#bfe8ff'); setTimeout(() => fx('block'), 60);
+      ring(b.x, b.y, '#bfe8ff', 95, .4); floatText(b.x, b.y + 80, loc('ABGEWEHRT'), '#bfe8ff'); setTimeout(() => fx('block'), 60);
     } else if (b && !b.dead) {
       // Lichtstrahl trifft den Boss
       g.beam = { x: g.P.x, y: g.P.y - 16, c: COLORS[s.c], t: .5 };
@@ -1478,7 +1723,7 @@ function collect(s) {
         b.dead = true; g.orbs = [];
         for (let i = 0; i < 4; i++) burst(b.x, b.y, ['#1a1028', '#3a2a5a', '#ffd56b', '#ffffff'][i], 26, 420);
         endRun(true, '', false, 1.8);
-      } else floatText(b.x, b.y + 70, 'TREFFER!', '#ffffff');
+      } else floatText(b.x, b.y + 70, loc('TREFFER!'), '#ffffff');
     }
   } else { fx('collect', s.c, Math.min(3, streak)); hap('light'); }
 }
@@ -1595,7 +1840,7 @@ function update(dt) {
     g.timeLeft -= dt;
     const sec = Math.ceil(g.timeLeft);
     if (sec <= 10 && sec > 0 && sec !== g.lastTick) { g.lastTick = sec; fx('tick', sec <= 3); }
-    if (g.timeLeft <= 0) { g.timeLeft = 0; return endRun(false, 'Die Zeit ist abgelaufen.', true, .7); }
+    if (g.timeLeft <= 0) { g.timeLeft = 0; return endRun(false, loc('Die Zeit ist abgelaufen.'), true, .7); }
   }
   // Endlos und Boss: Plattformen nachbauen, alte wegräumen
   if (!g.finite) {
@@ -1690,8 +1935,8 @@ function update(dt) {
   const gc = goalColor(L);
   if (gc && g.counts[gc] >= L.goal.n) return endRun(true, '', false, .9);
   if (L.goal.type === 'height' && P.y <= g.goalY) return endRun(true, '', false, .9);
-  if (gc && P.y <= g.goalY) return endRun(false, `Gipfel erreicht, aber nur ${g.counts[gc]} von ${L.goal.n} ${CNAME[gc]}n Funken gesammelt.`, false, .6);
-  if (P.y > g.cam + H + 40) return endRun(false, L.endless ? `Abgestürzt bei ${Math.round(-g.best / 10)} m.` : 'Du bist abgestürzt.', true, .75);
+  if (gc && P.y <= g.goalY) return endRun(false, loc('Gipfel erreicht, aber nur {0} von {1} {2} Funken gesammelt.', g.counts[gc], L.goal.n, colName(gc, true)), false, .6);
+  if (P.y > g.cam + H + 40) return endRun(false, L.endless ? loc('Abgestürzt bei {0} m.', Math.round(-g.best / 10)) : loc('Du bist abgestürzt.'), true, .75);
 }
 
 // ---------- Zeichnen ----------
@@ -2012,7 +2257,7 @@ function draw(dt) {
     const ry = -S.best * 10;
     if (ry > cam - 40 && ry < cam + H) {
       ctx.strokeStyle = 'rgba(255,213,107,.7)'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(0, ry); ctx.lineTo(W, ry); ctx.stroke(); ctx.setLineDash([]);
-      ctx.font = UI_FONT(14); ctx.fillStyle = UI.gold; ctx.textAlign = 'right'; ctx.fillText('REKORD ' + S.best + ' m', W - 10, ry - 6);
+      ctx.font = UI_FONT(14); ctx.fillStyle = UI.gold; ctx.textAlign = 'right'; ctx.fillText(loc('REKORD {0} m', S.best), W - 10, ry - 6);
     }
   }
   for (const p of g.plats) if (p.y > cam - 40 && p.y < cam + H + 80) drawPlat(p);
@@ -2560,7 +2805,7 @@ function drawMenuBg(dt) {
 }
 // ---------- Spiel-HUD im Funkenflug-Stil ----------
 const UI = { ember: '#ff8a3d', gold: '#ffd56b', deep: '#2a1018', cream: '#ffe2c4', mute: '#c9a3b5', red: '#ff5f7a' };
-const UI_FONT = px => `800 ${px}px "Baloo 2", system-ui, sans-serif`;
+const UI_FONT = px => `800 ${px}px "Baloo 2","Nunito", system-ui, sans-serif`;
 function hudPill(x, y, w, h, glow) {
   if (glow) { ctx.shadowColor = UI.ember; ctx.shadowBlur = 14; }
   ctx.fillStyle = 'rgba(42,16,24,.85)'; rrPath(x, y, w, h, h / 2); ctx.fill(); ctx.shadowBlur = 0;
@@ -2600,7 +2845,7 @@ function drawHUD() {
   } else if (L.endless) {
     const m = Math.max(0, Math.round(-g.best / 10)); prog = S.best ? Math.min(1, m / S.best) : 0;
     hudFlag(28, 32); ctx.fillText(`${m} m`, 48, 33);
-    if (S.best) { const mw = ctx.measureText(`${m} m`).width; ctx.font = UI_FONT(13); ctx.fillStyle = UI.cream; ctx.fillText(`Rekord ${S.best}`, 56 + mw, 34); }
+    if (S.best) { const mw = ctx.measureText(`${m} m`).width; ctx.font = UI_FONT(13); ctx.fillStyle = UI.cream; ctx.fillText(loc('Rekord {0}', S.best), 56 + mw, 34); }
   } else {
     const b = g.boss; prog = (L.goal.hp - Math.max(0, b.hp)) / L.goal.hp;
     const bn = BOSS[b.kind].name; ctx.fillText(bn, 28, 33);
@@ -2616,7 +2861,7 @@ function drawHUD() {
     if (c) hudOrb(x, 31, 10 * (i === g.chain.length - 1 ? 1 + (g.chainPulse || 0) * .45 : 1), COLORS[c]);
     else { ctx.setLineDash([4, 3]); ctx.strokeStyle = UI.mute; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, 31, 9, 0, 7); ctx.stroke(); ctx.setLineDash([]); }
   }
-  ctx.font = '800 10px Nunito, system-ui, sans-serif'; ctx.fillStyle = UI.cream; ctx.globalAlpha = .8; ctx.textAlign = 'center'; ctx.fillText('3 gleiche = Schub', W - 132, 54); ctx.globalAlpha = 1;
+  ctx.font = '800 10px Nunito, system-ui, sans-serif'; ctx.fillStyle = UI.cream; ctx.globalAlpha = .8; ctx.textAlign = 'center'; ctx.fillText(loc('3 gleiche = Schub'), W - 132, 54); ctx.globalAlpha = 1;
   // Zeit und Magnet als kleine Kapseln
   ctx.textAlign = 'left'; ctx.font = UI_FONT(18); let y = 72;
   if (L.time) {
